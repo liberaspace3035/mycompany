@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>同じバグを二度踏ませない — プロジェクト単位のメモリー運用 | LiberaSpace</title>
 <meta name="description" content="AIはセッションが変われば前回の学びを忘れます。忘れさせないためには、その場で外部に書き出すしかない。LiberaSpace のプロジェクト別メモリー運用と、実際に書き残している落とし穴（String.replace の $$ 化け、stopPropagation の誤設計）の実例。">
-<link rel="canonical" href="/blog/memory-ops/">
+<link rel="canonical" href="https://www.liberaspace.net/blog/memory-ops/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="同じバグを二度踏ませない — プロジェクト単位のメモリー運用">
 <meta property="og:description" content="AIはセッションが変われば前回の学びを忘れる。忘れさせないための書き出し運用と、実際に残している落とし穴の実例。">
@@ -241,13 +241,13 @@
   </div>
 
   <nav class="nav" id="nav">
-    <a href="../../index.html" class="nav__brand">LiberaSpace</a>
+    <a href="../../" class="nav__brand">LiberaSpace</a>
     <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     <div class="nav__links" id="navLinks">
-      <a href="../../works/index.html">Works</a>
-      <a href="../../service/index.html">Service</a>
-      <a href="../index.html">Journal</a>
-      <a href="../../contact/index.html">Contact</a>
+      <a href="../../works/">Works</a>
+      <a href="../../service/">Service</a>
+      <a href="../">Journal</a>
+      <a href="../../contact/">Contact</a>
     </div>
   </nav>
 
@@ -255,7 +255,7 @@
 
     <article>
       <header class="art">
-        <a href="../index.html" class="art__back"><span class="arrow"></span> Journal</a>
+        <a href="../" class="art__back"><span class="arrow"></span> Journal</a>
 
         <div class="art__meta">
           <span>2026.07.27</span>
@@ -405,9 +405,9 @@ html.replace(tag, <span class="good">() =&gt;</span> `&lt;script&gt;${bundle}&lt
         <p class="cta__title">Webサイト・業務アプリのご相談</p>
         <p class="cta__body">同じ失敗を繰り返さない体制で、Webサイトと業務アプリをつくっています。はじめての方も、つくり直したい方も、まずはお気軽にご相談ください。</p>
         <div class="cta__links">
-          <a class="cta__link" href="../../contact/index.html">Contact <span class="arrow"></span></a>
-          <a class="cta__link" href="../agent-harness/index.html">3エージェント制作ハーネス <span class="arrow"></span></a>
-          <a class="cta__link" href="../index.html">Journal 一覧 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../contact/">Contact <span class="arrow"></span></a>
+          <a class="cta__link" href="../agent-harness/">3エージェント制作ハーネス <span class="arrow"></span></a>
+          <a class="cta__link" href="../">Journal 一覧 <span class="arrow"></span></a>
         </div>
       </div>
     </article>
@@ -415,7 +415,7 @@ html.replace(tag, <span class="good">() =&gt;</span> `&lt;script&gt;${bundle}&lt
     <footer>
       <span>© 2025 LiberaSpace</span>
       <div>
-        <a href="../../index.html">LiberaSpace Studio</a>
+        <a href="../../">LiberaSpace Studio</a>
       </div>
       <span>HOKKAIDO / REMOTE</span>
     </footer>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ハウススタイルを固定して量産する — 中小企業向け業務アプリ7本の作り方 | LiberaSpace</title>
 <meta name="description" content="AIに毎回ゼロから考えさせると、毎回ちがうものが出てきます。LiberaSpace では構成・データの持ち方・デザイントークンを固定し、変えるのは業務ロジックとアクセント色だけにして業務アプリを7本つくりました。その型と、決め打ちにした理由。">
-<link rel="canonical" href="/blog/house-style/">
+<link rel="canonical" href="https://www.liberaspace.net/blog/house-style/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ハウススタイルを固定して量産する — 中小企業向け業務アプリ7本の作り方">
 <meta property="og:description" content="構成・データの持ち方・デザイントークンを固定し、変えるのは業務ロジックとアクセント色だけ。業務アプリ7本をつくった型の話。">
@@ -239,13 +239,13 @@
   </div>
 
   <nav class="nav" id="nav">
-    <a href="../../index.html" class="nav__brand">LiberaSpace</a>
+    <a href="../../" class="nav__brand">LiberaSpace</a>
     <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     <div class="nav__links" id="navLinks">
-      <a href="../../works/index.html">Works</a>
-      <a href="../../service/index.html">Service</a>
-      <a href="../index.html">Journal</a>
-      <a href="../../contact/index.html">Contact</a>
+      <a href="../../works/">Works</a>
+      <a href="../../service/">Service</a>
+      <a href="../">Journal</a>
+      <a href="../../contact/">Contact</a>
     </div>
   </nav>
 
@@ -253,7 +253,7 @@
 
     <article>
       <header class="art">
-        <a href="../index.html" class="art__back"><span class="arrow"></span> Journal</a>
+        <a href="../" class="art__back"><span class="arrow"></span> Journal</a>
 
         <div class="art__meta">
           <span>2026.07.27</span>
@@ -391,12 +391,12 @@
 
         <p>ES Modules のままだと、ローカルの <code>file://</code> で開いたときに読み込みがブロックされます。技術者なら簡易サーバーを立てればいい話ですが、<strong>渡す相手にそれを求めた時点で使われなくなります</strong>。ビルドを1工程はさむのは、ひとえにそのためです。</p>
 
-        <p>なお、このビルドスクリプトでは置換処理の落とし穴を実際に踏みました。詳細は<a href="../memory-ops/index.html">メモリー運用の記事</a>に書いていますが、<code>String.replace</code> の置換文字列に <code>$$</code> が含まれると壊れる、というものです。</p>
+        <p>なお、このビルドスクリプトでは置換処理の落とし穴を実際に踏みました。詳細は<a href="../memory-ops/">メモリー運用の記事</a>に書いていますが、<code>String.replace</code> の置換文字列に <code>$$</code> が含まれると壊れる、というものです。</p>
 
         <h2 id="lessons"><span class="n">06</span>7本つくって分かったこと</h2>
 
         <h3>1本目と2本目は、作り方が違ってよかった</h3>
-        <p>Vol.1 だけは <a href="../agent-harness/index.html">Planner / Generator / Evaluator の制作ハーネス</a>を通して作りました。仕様書を書き、実装し、ブラウザで検証する流れです。フォルダの中身も他と違い、<code>SPEC.md</code> と <code>EVAL.md</code> が残っています。</p>
+        <p>Vol.1 だけは <a href="../agent-harness/">Planner / Generator / Evaluator の制作ハーネス</a>を通して作りました。仕様書を書き、実装し、ブラウザで検証する流れです。フォルダの中身も他と違い、<code>SPEC.md</code> と <code>EVAL.md</code> が残っています。</p>
         <p>そこで<strong>型そのものを作った</strong>ので、Vol.2 以降は型に乗せるだけになりました。ハーネスは「まだ型がないものを作る」ときに効き、型ができたあとは軽い流れのほうが速い。同じ道具をずっと使い続ける必要はありませんでした。</p>
 
         <h3>テストとビルドを毎回必ず通す</h3>
@@ -428,9 +428,9 @@
         <p class="cta__title">業務に合わせた小さな道具、つくります</p>
         <p class="cta__body">ここで紹介したアプリはすべて、端末の中だけで完結する構成です。「うちの業務にはこれが足りない」があれば、同じ考え方で個別におつくりできます。まずはお気軽にご相談ください。</p>
         <div class="cta__links">
-          <a class="cta__link" href="../../contact/index.html">Contact <span class="arrow"></span></a>
-          <a class="cta__link" href="../../apps/index.html">Apps <span class="arrow"></span></a>
-          <a class="cta__link" href="../index.html">Journal 一覧 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../contact/">Contact <span class="arrow"></span></a>
+          <a class="cta__link" href="../../apps/">Apps <span class="arrow"></span></a>
+          <a class="cta__link" href="../">Journal 一覧 <span class="arrow"></span></a>
         </div>
       </div>
     </article>
@@ -438,7 +438,7 @@
     <footer>
       <span>© 2025 LiberaSpace</span>
       <div>
-        <a href="../../index.html">LiberaSpace Studio</a>
+        <a href="../../">LiberaSpace Studio</a>
       </div>
       <span>HOKKAIDO / REMOTE</span>
     </footer>

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="waAltKF58dciqzQnmZ6afO1A2DwcNRBSmadHSx3u8Z8" />
-<title>LiberaSpace — Studio</title>
+<title>札幌のホームページ制作・AI導入支援｜LiberaSpace（リベラスペース）</title>
 <meta name="description" content="リベラスペースは札幌のWeb制作事務所です。ホームページ制作・保守・SEO対策・AI導入サポートを、相談から運用まで代表の加藤真生がひとりで担当します。">
-<link rel="canonical" href="/">
+<link rel="canonical" href="https://www.liberaspace.net/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&display=swap" rel="stylesheet">
@@ -413,10 +413,11 @@
         "addressRegion": "北海道",
         "addressLocality": "札幌市"
       },
-      "areaServed": {
-        "@type": "Country",
-        "name": "日本"
-      },
+      "areaServed": [
+        { "@type": "City", "name": "札幌市" },
+        { "@type": "AdministrativeArea", "name": "北海道" },
+        { "@type": "Country", "name": "日本" }
+      ],
       "knowsAbout": [
         "ホームページ制作",
         "ホームページ保守",
@@ -432,6 +433,8 @@
       "name": "加藤 真生",
       "alternateName": "かとう まいき",
       "jobTitle": "代表",
+      "description": "札幌を拠点とするWebエンジニア。Web制作3年、事業会社の社内エンジニアとしてLaravelによるECサイトの開発・運用に2年従事し、同社で社内のAI推進も担当。ホームページ制作・業務システム開発・SEO／AI引用対策・AI導入支援を一人で担当。",
+      "knowsAbout": ["ホームページ制作","WordPressオリジナルテーマ制作","Laravel","ECサイトの開発・運用","AWS","SEO","GA4","AI引用対策（AIO）","AI導入支援","業務システム開発"],
       "worksFor": {
         "@id": "https://www.liberaspace.net/#organization"
       },
@@ -465,12 +468,12 @@
     <a href="#top" class="nav__brand">LiberaSpace</a>
     <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     <div class="nav__links" id="navLinks">
-      <a href="works/index.html">Works</a>
-      <a href="service/index.html">Service</a>
-      <a href="apps/index.html">Apps</a>
-      <a href="blog/index.html">Journal</a>
-      <a href="about/index.html">About</a>
-      <a href="contact/index.html" class="nav__cta">Contact</a>
+      <a href="works/">Works</a>
+      <a href="service/">Service</a>
+      <a href="apps/">Apps</a>
+      <a href="blog/">Journal</a>
+      <a href="about/">About</a>
+      <a href="contact/" class="nav__cta">Contact</a>
     </div>
   </nav>
 
@@ -502,7 +505,7 @@
         <span class="head__line"></span>
       </div>
 
-      <a class="work-feat" id="wmMain" href="works/hangai/index.html" data-reveal style="text-decoration:none;color:inherit;">
+      <a class="work-feat" id="wmMain" href="works/hangai/" data-reveal style="text-decoration:none;color:inherit;">
         <div class="ph"><img id="wmImgA" class="wm-layer is-on" src="assets/works/hangai-v2.webp" alt="株式会社 半谷 コーポレートサイト" loading="lazy"><img id="wmImgB" class="wm-layer" alt="" loading="lazy"></div>
         <div class="work-feat__fade" id="wmText">
           <div class="work-meta-row" id="wmMeta"><span>Web / Corporate</span><span>2026</span></div>
@@ -527,7 +530,7 @@
       </div>
 
       <div class="works-all" data-reveal>
-        <a class="works-all__link" href="works/index.html">実績をすべて見る <span class="arrow"></span></a>
+        <a class="works-all__link" href="works/">実績をすべて見る <span class="arrow"></span></a>
       </div>
     </section>
 
@@ -541,31 +544,31 @@
       </div>
 
       <div data-reveal>
-        <a class="svc-row" href="service/web/index.html">
+        <a class="svc-row" href="service/web/">
           <div class="svc-no">S—01</div>
           <div class="svc-name">Web Production<span>ホームページ制作</span></div>
           <div class="svc-desc">原稿から公開まで、一括でお任せいただけます。下書きはAIを活用してこちらで用意するため、お客様には、内容のご確認と修正点のご指示をお願いしております。ページ数や機能に応じて、個別にお見積りします。<br><span class="svc-more">実績・料金・制作事例を見る <span class="arrow"></span></span></div>
           <div class="svc-price"><span class="from">From</span><span class="amt">¥150,000</span></div>
         </a>
-        <a class="svc-row" href="service/maintenance/index.html">
+        <a class="svc-row" href="service/maintenance/">
           <div class="svc-no">S—02</div>
           <div class="svc-name">Maintenance<span>保守・運用</span></div>
           <div class="svc-desc">定期点検、バックアップ、WordPressの更新から軽微な修正まで。公開後のサイトを止めず、古びさせない運用体制を整えます。<br><span class="svc-more">課題・流れ・料金を見る <span class="arrow"></span></span></div>
           <div class="svc-price"><span class="from">From</span><span class="amt">¥8,000<small>/月</small></span></div>
         </a>
-        <a class="svc-row" href="service/seo/index.html">
+        <a class="svc-row" href="service/seo/">
           <div class="svc-no">S—03</div>
           <div class="svc-name">SEO &amp; AIO<span>SEO・AI引用対策</span></div>
           <div class="svc-desc">検索対策に加え、ChatGPTなどのAIに尋ねられたとき、御社の名前が挙がるための対策を行います。AIでの紹介状況を毎月確認し、改善を重ねます。<br><span class="svc-more">課題・進め方・事例を見る <span class="arrow"></span></span></div>
           <div class="svc-price"><span class="from">From</span><span class="amt">¥30,000<small>/月</small></span></div>
         </a>
-        <a class="svc-row" href="service/seo/index.html">
+        <a class="svc-row" href="service/seo/">
           <div class="svc-no">S—04</div>
           <div class="svc-name">AI Diagnosis<span>無料AI診断</span></div>
           <div class="svc-desc">御社についてAIに質問し、現在どのように紹介されているかを30分で確認します。結果は画面共有でご覧いただき、改善の方向性までお伝えします。<br><span class="svc-more">無料診断について見る <span class="arrow"></span></span></div>
           <div class="svc-price"><span class="from">初回</span><span class="amt">¥0</span></div>
         </a>
-        <a class="svc-row" href="service/ai-support/index.html">
+        <a class="svc-row" href="service/ai-support/">
           <div class="svc-no">S—05</div>
           <div class="svc-name">AI Support<span>AI導入サポート</span></div>
           <div class="svc-desc">社内のルールと仕組みを整え、定型業務をAIに任せられる状態まで、12か月かけて伴走します。初回相談（90分）は無料、最初の3か月はお試し期間です。<br><span class="svc-more">課題・進め方・料金を見る <span class="arrow"></span></span></div>
@@ -574,7 +577,7 @@
       </div>
 
       <div class="works-all" data-reveal>
-        <a class="works-all__link" href="service/index.html">料金・ご依頼の流れ・よくあるご質問 <span class="arrow"></span></a>
+        <a class="works-all__link" href="service/">料金・ご依頼の流れ・よくあるご質問 <span class="arrow"></span></a>
       </div>
     </section>
 
@@ -593,7 +596,7 @@
           <div data-reveal>
             <p class="about__p">リベラスペース代表、加藤 真生。札幌を拠点に、ホームページ制作から保守・運用、SEO・AI引用対策、社内へのAI導入までを一貫して担当しています。制作・分析・運用の中核にAIを据え、制作にかかる工数を大きく抑えながら、一般的な水準の品質でお届けします。</p>
             <p class="about__p">大切にしているのは、速さや安さよりも「安心して任せられること」。専門用語はできるだけ使わず、わかりやすい言葉でご説明します。専門的な作業はすべてお引き受けし、公開後も継続してサポートいたします。</p>
-            <a class="works-all__link" href="about/index.html" style="margin-top:28px">プロフィールと事業者情報 <span class="arrow"></span></a>
+            <a class="works-all__link" href="about/" style="margin-top:28px">プロフィールと事業者情報 <span class="arrow"></span></a>
           </div>
           <div class="about__meta" data-reveal style="transition-delay:.1s">
             <div>
@@ -623,7 +626,7 @@
       <div class="contact__row" data-reveal>
         <a href="mailto:liberaspace3035@gmail.com" class="contact__mail">liberaspace3035@gmail.com</a>
         <p class="contact__note">新規のご相談を受け付けています。お問い合わせには、数日以内にご返信いたします。</p>
-        <a href="contact/index.html" class="contact__form">お問い合わせフォーム <span class="arrow"></span></a>
+        <a href="contact/" class="contact__form">お問い合わせフォーム <span class="arrow"></span></a>
       </div>
     </section>
 
@@ -965,43 +968,43 @@
   var onLayer = layerA;   // currently visible image layer
 
   var WORKS = [
-    { img:"assets/works/hangai-v2.webp", page:"works/hangai/index.html", url:"https://www.hangai.co.jp/",
+    { img:"assets/works/hangai-v2.webp", page:"works/hangai/", url:"https://www.hangai.co.jp/",
       meta:["Web / Corporate","2026"], title:"株式会社 半谷<span class='wt-sub'>農業施設工事</span>",
       desc:"十勝・帯広で創業50年を迎える農業施設工事会社のサイトを全面リニューアル。畑の風景を主役に据え、事業内容から採用、工事情報までを整理しました。",
       tags:["Corporate","Art Direction","Web Design","Renewal"] },
-    { img:"assets/works/hangul.webp", page:"works/hangul/index.html", url:"https://www.chingu-net.com/",
+    { img:"assets/works/hangul.webp", page:"works/hangul/", url:"https://www.chingu-net.com/",
       meta:["Web / School","2026"], title:"ハングル語学堂<span class='wt-sub'>韓国語教室</span>",
       desc:"名古屋・金山を本校に9校を展開する韓国語教室。入会金・月会費が不要であることを最初の画面で伝え、教室選びから無料体験の申し込みまで迷わず進める構成にしました。あわせて行った検索・AI引用対策により、AI検索での引用率は5倍、お問い合わせ数は約1.5倍になりました。",
       tags:["Web Design","Renewal","Form","SEO / AIO"] },
-    { img:"assets/works/satellite.webp", page:"works/satellite/index.html", url:"https://satellite-arch.com/",
+    { img:"assets/works/satellite.webp", page:"works/satellite/", url:"https://satellite-arch.com/",
       meta:["Web / Architecture","2026"], title:"サテライト一級建築士事務所<span class='wt-sub'>自分らしくいられる豊かさを、建築で。</span>",
       desc:"静岡の一級建築士事務所。「建築作品」「業務の流れ」「プロフィール」の3ページを、デザインから制作まで担当しました。図面や写真を淡く敷いた余白のある構成で、設計への姿勢を伝えます。",
       tags:["Web Design","Typography","Frontend"] },
-    { img:"assets/works/hinode.webp", page:"works/hinode/index.html", url:"https://hinode.okadacpa.com/",
+    { img:"assets/works/hinode.webp", page:"works/hinode/", url:"https://hinode.okadacpa.com/",
       meta:["Web / Corporate","2026"], title:"日の出事務所<span class='wt-sub'>税理士法人 日本綜研</span>",
       desc:"東京・江戸川区の税理士法人。ご支給のデザインをもとに制作を担当しました。左に固定したメニューと大きな写真の構成を、全9ページで崩さず仕上げています。",
       tags:["Coding","Frontend","Responsive"] },
-    { img:"assets/works/jobpro.webp", page:"works/jobpro/index.html", url:"https://job-marketing.jp/",
+    { img:"assets/works/jobpro.webp", page:"works/jobpro/", url:"https://job-marketing.jp/",
       meta:["LP / Coding","2025"], title:"ジョブプロマーケ<span class='wt-sub'>採用特化SNS運用</span>",
       desc:"採用に特化したSNS運用サービスの、1ページ完結型サイト。ご支給のデザインをもとに制作を担当し、縦に長い11の区画を、どの画面幅でも崩れないよう仕上げました。",
       tags:["Coding","Frontend","Responsive"] },
-    { img:"assets/works/umiharuka.webp", page:"works/umiharuka/index.html", url:"https://www.soraharuka.kyoto.jp/villaumiharuka/",
+    { img:"assets/works/umiharuka.webp", page:"works/umiharuka/", url:"https://www.soraharuka.kyoto.jp/villaumiharuka/",
       meta:["Web / Coding","2024"], title:"umiharuka<span class='wt-sub'>sea side villa</span>",
       desc:"京丹後の、海を望む一棟貸しヴィラ。ご支給のデザインをもとに制作を担当しました。大きな写真を多用しながら、画質を保ったまま軽快に表示されるよう仕上げています。",
       tags:["Coding","Frontend","Responsive"] },
-    { img:"assets/works/kogure.webp", page:"works/kogure/index.html", url:"https://architect-portfolio-production-3330.up.railway.app/",
+    { img:"assets/works/kogure.webp", page:"works/kogure/", url:"https://architect-portfolio-production-3330.up.railway.app/",
       meta:["Portfolio","Web Design","2025"], title:"木暮建築工房<span class='wt-sub'>住まいに、静かな品格を。</span>",
       desc:"富山の工務店を想定した自主制作のサイト。明朝体と余白で静けさを演出し、施工写真が引き立つ構成にしました。設計から実装まで一貫して制作しています。",
       tags:["Art Direction","UI Design","Typography","Frontend"] },
-    { img:"assets/works/salon-production.webp", page:"works/kinari/index.html", url:"https://salon-production-6973.up.railway.app/",
+    { img:"assets/works/salon-production.webp", page:"works/kinari/", url:"https://salon-production-6973.up.railway.app/",
       meta:["Portfolio","Beauty Salon","2025"], title:"きなり<span class='wt-sub'>素材のままで、美しい。</span>",
       desc:"自然志向の美容サロンを想定した自主制作のサイト。霧がかったような余白で「素材のままの美しさ」を表現し、ご予約までの流れも設計しました。",
       tags:["Branding","Art Direction","UI Design","Frontend"] },
-    { img:"assets/works/yamanoue.webp", page:"works/yamanoue/index.html", url:"https://yamanoue-farm-production.up.railway.app/",
+    { img:"assets/works/yamanoue.webp", page:"works/yamanoue/", url:"https://yamanoue-farm-production.up.railway.app/",
       meta:["Portfolio","Farm","2026"], title:"やまのうえ農園<span class='wt-sub'>大地のめぐみを、まっすぐに。</span>",
       desc:"北海道十勝の農園を想定した自主制作のサイト。産地の風景で興味を引き、野菜選びから注文・お問い合わせまでを迷わず進める流れにまとめました。",
       tags:["Branding","Art Direction","UI Design","Responsive"] },
-    { img:"assets/works/petitmarche.webp", page:"works/petit-marche/index.html", url:"https://cafe-portfolio-production.up.railway.app/",
+    { img:"assets/works/petitmarche.webp", page:"works/petit-marche/", url:"https://cafe-portfolio-production.up.railway.app/",
       meta:["Portfolio","Cafe","2024"], title:"Petit Marché<span class='wt-sub'>cafe &amp; bakery</span>",
       desc:"街角のカフェ＆ベーカリーを想定した自主制作のサイト。手仕事の温かさを、画面を二分する構成と書体で表現しました。",
       tags:["Branding","UI Design","Frontend"] }

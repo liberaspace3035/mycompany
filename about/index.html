@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — LiberaSpace</title>
-<meta name="description" content="リベラスペース代表・加藤真生のプロフィールと事業者情報。札幌を拠点に、ホームページ制作・システム開発・AI導入支援を、相談から運用まで一貫して担当しています。">
-<link rel="canonical" href="/about/">
+<title>代表 加藤真生のプロフィール・事業者情報｜LiberaSpace（リベラスペース）</title>
+<meta name="description" content="リベラスペース代表・加藤真生のプロフィールと事業者情報。Web制作3年、LaravelでのECサイト開発・運用2年の経験をもとに、札幌を拠点としてホームページ制作・システム開発・AI導入支援を、相談から運用まで一貫して担当しています。">
+<link rel="canonical" href="https://www.liberaspace.net/about/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
@@ -177,8 +177,9 @@
   .info dt{ color:var(--faint); font-size:12px; letter-spacing:0.14em; font-weight:600; padding-top:20px; }
   .info dd{ color:var(--ink); line-break:strict; }
   .info dd a{ color:var(--ink); }
+  .info.career{ margin-top:32px; grid-template-columns:150px 1fr; }
   .info dt:nth-last-of-type(1), .info dd:last-of-type{ border-bottom:1px solid var(--hair); }
-  @media(max-width:560px){ .info{ grid-template-columns:1fr; } .info dd{ border-top:none; padding-top:0; } .info dt:nth-last-of-type(1){ border-bottom:none; } }
+  @media(max-width:560px){ .info, .info.career{ grid-template-columns:1fr; } .info dd{ border-top:none; padding-top:0; } .info dt:nth-last-of-type(1){ border-bottom:none; } }
 
   /* ---------- link with arrow ---------- */
   .more{ display:inline-flex; align-items:center; gap:12px; margin-top:28px; font-size:12px; letter-spacing:0.2em; color:var(--ink); font-weight:600; text-decoration:none; }
@@ -255,7 +256,7 @@
       "@type": "AboutPage",
       "@id": "https://www.liberaspace.net/about/",
       "url": "https://www.liberaspace.net/about/",
-      "name": "About — LiberaSpace",
+      "name": "代表 加藤真生のプロフィール・事業者情報｜LiberaSpace（リベラスペース）",
       "description": "リベラスペース代表・加藤真生のプロフィールと事業者情報。札幌を拠点に、ホームページ制作・システム開発・AI導入支援を、相談から運用まで一貫して担当しています。",
       "inLanguage": "ja",
       "mainEntity": {
@@ -271,6 +272,8 @@
       "name": "加藤 真生",
       "alternateName": "かとう まいき",
       "jobTitle": "代表",
+      "description": "札幌を拠点とするWebエンジニア。Web制作3年、事業会社の社内エンジニアとしてLaravelによるECサイトの開発・運用に2年従事し、同社で社内のAI推進も担当。ホームページ制作・業務システム開発・SEO／AI引用対策・AI導入支援を一人で担当。",
+      "knowsAbout": ["ホームページ制作","WordPressオリジナルテーマ制作","Laravel","ECサイトの開発・運用","AWS","SEO","GA4","AI引用対策（AIO）","AI導入支援","業務システム開発"],
       "worksFor": {
         "@id": "https://www.liberaspace.net/#organization"
       },
@@ -306,14 +309,14 @@
   </div>
 
   <nav class="nav" id="nav">
-    <a href="../index.html" class="nav__brand">LiberaSpace</a>
+    <a href="../" class="nav__brand">LiberaSpace</a>
     <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
     <div class="nav__links" id="navLinks">
-      <a href="../works/index.html">Works</a>
-      <a href="../service/index.html">Service</a>
-      <a href="../blog/index.html">Journal</a>
-      <a href="../about/index.html" class="is-current">About</a>
-      <a href="../contact/index.html">Contact</a>
+      <a href="../works/">Works</a>
+      <a href="../service/">Service</a>
+      <a href="../blog/">Journal</a>
+      <a href="../about/" class="is-current">About</a>
+      <a href="../contact/">Contact</a>
     </div>
   </nav>
 
@@ -342,7 +345,19 @@
           <h2 class="profile__name">加藤 真生<span class="profile__roman">Maiki Kato</span></h2>
           <p class="p">ホームページと業務システムを専門とするエンジニアです。見た目を整えること以上に、問い合わせが増える、採用につながる、手作業が減る——そうした事業の成果に結びつく仕組みをつくることを大切にしています。</p>
           <p class="p">制作の中心にはAIを置いています。原稿・デザイン・プログラムにかかる時間を大きく短縮し、その分をお客様との対話と、公開後の改善に充てています。</p>
-          <p class="p">自らの業務でAIを使い込んできた経験を活かし、現在は中小企業への<a href="../service/ai-support/index.html">AI導入支援</a>にも取り組んでいます。</p>
+          <p class="p">自らの業務でAIを使い込んできた経験を活かし、現在は中小企業への<a href="../service/ai-support/">AI導入支援</a>にも取り組んでいます。</p>
+          <dl class="info career">
+            <dt>Web制作</dt>
+            <dd>3年。コーポレートサイト・ランディングページ・WordPressのオリジナルテーマ制作など。デザインから制作、検索対策まで担当</dd>
+            <dt>社内エンジニア</dt>
+            <dd>2年。事業会社に常駐し、LaravelによるECサイトの開発・運用を担当。同社で社内のAI活用の推進も担当</dd>
+            <dt>インフラ</dt>
+            <dd>AWS（S3・CloudFront・Lightsail・SES）での本番運用</dd>
+            <dt>検索・AI対策</dt>
+            <dd>SEO・GA4による分析、AI引用対策。韓国語教室のリニューアルでAI検索での引用率5倍（<a href="../works/hangul/">事例</a>）</dd>
+            <dt>現在</dt>
+            <dd>LiberaSpaceとして専業で活動。制作・開発・運用のすべてを一人で担当</dd>
+          </dl>
         </div>
       </div>
     </section>
@@ -443,7 +458,7 @@
         <dt>事業内容</dt>
         <dd>ホームページ制作・保守／業務システム開発／SEO・AI引用対策／AI導入支援</dd>
         <dt>対応エリア</dt>
-        <dd>全国（打ち合わせはオンライン中心。訪問はご相談ください）</dd>
+        <dd>札幌市・北海道内、全国（打ち合わせはオンライン中心。訪問はご相談ください）</dd>
         <dt>お問い合わせ</dt>
         <dd><a href="mailto:liberaspace3035@gmail.com">liberaspace3035@gmail.com</a></dd>
       </dl>
@@ -455,8 +470,8 @@
       <div data-reveal>
         <p class="p cta__text">ご依頼内容が固まっていない段階でも、お気軽にご相談ください。現在のお困りごとを、そのままお聞かせいただければ幸いです。</p>
         <div class="cta__row">
-          <a class="btn" href="../contact/index.html">お問い合わせフォームへ</a>
-          <a class="btn btn--ghost" href="../service/index.html">サービスと料金</a>
+          <a class="btn" href="../contact/">お問い合わせフォームへ</a>
+          <a class="btn btn--ghost" href="../service/">サービスと料金</a>
         </div>
       </div>
     </section>
@@ -465,7 +480,7 @@
     <footer>
       <span>© 2025 LiberaSpace</span>
       <div>
-        <a href="../index.html">LiberaSpace Studio</a>
+        <a href="../">LiberaSpace Studio</a>
       </div>
       <span>HOKKAIDO / REMOTE</span>
     </footer>
