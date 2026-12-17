@@ -206,7 +206,7 @@
   .profile__role{ font-size:11px; letter-spacing:0.24em; color:var(--faint); font-weight:600; }
   .profile__name{ margin:10px 0 26px; font-size:clamp(26px,3vw,38px); font-weight:600; letter-spacing:0.04em; }
   .profile__roman{ display:block; margin-top:6px; font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:clamp(15px,1.5vw,19px); color:var(--muted); letter-spacing:0; }
-  .p a, .note a, .table th a, .point__desc a{ color:var(--ink); }
+  .p a, .note a, .table th a, .point__desc a, .kpi-note a{ color:var(--ink); }
   @media(max-width:680px){ .profile{ grid-template-columns:1fr; } .profile__mark{ width:120px; } }
 
   /* ---------- plain list ---------- */
@@ -393,6 +393,17 @@
 }
 </script>
 <style>
+  .kpi-cap{ font-size:13px; font-weight:600; color:var(--ink); margin-bottom:18px; line-height:1.7; }
+  .kpi-cap span{ font-weight:400; color:var(--faint); margin-left:.6em; }
+  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:0 clamp(20px,3vw,40px); margin-bottom:clamp(36px,5vh,56px); }
+  .kpi{ padding:clamp(20px,3vh,28px) 0 4px; border-top:1px solid var(--ink); }
+  .kpi__label{ font-size:13px; font-weight:600; line-height:1.6; color:var(--muted); }
+  .kpi__num{ display:block; margin-top:10px; font-family:var(--wordmark-font); font-weight:600; font-size:clamp(40px,5vw,64px); line-height:1; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .kpi__num small{ font-family:var(--sans); font-size:0.32em; font-weight:700; margin-left:4px; }
+  .kpi__num .pre{ font-family:var(--sans); font-size:0.3em; font-weight:700; margin-right:4px; vertical-align:0.4em; }
+  .kpi__from{ margin-top:10px; font-size:12.5px; color:var(--faint); font-variant-numeric:tabular-nums; }
+  .kpi-note{ font-size:12px; line-height:1.8; color:var(--faint); margin:-36px 0 clamp(36px,5vh,56px); }
+  @media(max-width:860px){ .kpis{ grid-template-columns:1fr 1fr; } .kpi__label{ min-height:3.2em; } .kpi-cap span{ display:block; margin-left:0; font-size:12px; } }
   .sample{ border:1px solid var(--hair); background:rgba(255,255,255,0.45); padding:clamp(20px,3vw,36px); }
   .sample__label{ display:inline-block; font-size:11px; letter-spacing:0.18em; font-weight:600; color:var(--faint); border:1px solid var(--hair); padding:4px 10px; }
   .sample__title{ margin-top:14px; font-size:18px; font-weight:600; line-height:1.6; }
@@ -573,10 +584,15 @@
         <span class="head__line"></span>
       </div>
 
-      <div data-reveal>
-        <p class="p">名古屋の韓国語教室「ハングル語学堂」（全9校）では、リニューアルと記事の書き直しを行いました。書き直し前後の各2週間で比べると、Google検索での表示回数は約3.1倍、検索からのクリック数は約1.5倍、GoogleのAIによる概要での表示回数も約1.5倍に増え、ChatGPT経由のお問い合わせも実際に入っています（出典：Google Search Console）。</p>
-        <p class="p"><a href="../../works/hangul/">ハングル語学堂の事例を見る</a>　／　<a href="../seo/#cases">SEO・AI引用対策の事例一覧</a></p>
+      <p class="kpi-cap" data-reveal>ハングル語学堂（韓国語教室・全9校）<span>ブログ記事の書き直し前後の各2週間</span></p>
+      <div class="kpis" data-reveal>
+        <div class="kpi"><p class="kpi__label">Google検索での表示回数</p><span class="kpi__num"><span class="pre">約</span>3.1<small>倍</small></span><p class="kpi__from">12,556回 → 38,430回</p></div>
+        <div class="kpi"><p class="kpi__label">Google検索からのクリック数</p><span class="kpi__num"><span class="pre">約</span>1.5<small>倍</small></span><p class="kpi__from">214回 → 324回</p></div>
+        <div class="kpi"><p class="kpi__label">AIによる概要での表示回数</p><span class="kpi__num"><span class="pre">約</span>1.5<small>倍</small></span><p class="kpi__from">3,932回 → 5,928回</p></div>
+        <div class="kpi"><p class="kpi__label">AIによる概要からのクリック数</p><span class="kpi__num"><span class="pre">約</span>1.6<small>倍</small></span><p class="kpi__from">53回 → 87回</p></div>
       </div>
+      <p class="kpi-note" data-reveal>比較期間：書き直し前 2026年11月4日〜17日、書き直し後 11月20日〜12月3日（各14日間の合計）。出典：Google Search Console。広告は使っていません。ChatGPT経由のお問い合わせも入っています。　<a href="../../works/hangul/">事例の詳細を見る</a></p>
+      <p class="p" data-reveal><a href="../seo/#cases">SEO・AI引用対策の事例一覧</a></p>
     </section>
 
     <section class="block" id="next">
