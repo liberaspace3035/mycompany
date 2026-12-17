@@ -167,6 +167,9 @@
   .intro__lead{ margin-top:clamp(28px,4vh,44px); font-size:clamp(15px,1.5vw,19px); line-height:1.95; color:var(--muted); max-width:min(100%,720px); text-wrap:pretty; }
   .list{ padding-bottom:clamp(60px,10vh,110px); }
   .cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:clamp(28px,4vw,52px); border-top:1px solid var(--hair); padding-top:clamp(34px,5vh,56px); }
+  .group-title{ font-size:13px; letter-spacing:0.2em; font-weight:600; color:var(--ink); margin:clamp(40px,6vh,72px) 0 6px; }
+  .group-title:first-child{ margin-top:0; }
+  .group-lead{ font-size:13.5px; color:var(--muted); margin-bottom:clamp(20px,3vh,32px); }
   .card{ text-decoration:none; color:inherit; display:block; transition:opacity .3s ease; }
   .card:hover{ opacity:0.66; }
   .card__thumb{ overflow:hidden; border:1px solid var(--hair); background:var(--panel); }
@@ -239,7 +242,23 @@
     </header>
 
     <section class="wrap wrap--wide list">
+      <h2 class="group-title" data-reveal>制作実績</h2>
+      <p class="group-lead" data-reveal>お客さまからご依頼いただき、制作・公開したサイトです。</p>
       <div class="cards" data-reveal>
+        <a class="card" href="hangul/">
+          <div class="card__thumb card__thumb--duo">
+            <img src="../assets/works/hangul.webp" alt="ハングル語学堂のサイトをパソコンで表示した画面" loading="lazy" decoding="async">
+            <img class="sp" src="../assets/works/hangul-sp.webp" alt="ハングル語学堂のサイトをスマートフォンで表示した画面" loading="lazy" decoding="async">
+          </div>
+          <div class="card__body">
+            <div class="card__meta"><span>ホームページ / リニューアル</span><span>2026</span></div>
+            <h2 class="card__title">ハングル語学堂<span class="card__sub">韓国語教室</span></h2>
+            <p class="card__role">デザインの刷新から制作、無料体験の申し込みフォーム、検索・AI引用対策まで</p>
+            <div class="tags"><span class="tag">ホームページ</span><span class="tag">リニューアル</span><span class="tag">デザイン</span><span class="tag">制作</span><span class="tag">申し込みフォーム</span><span class="tag">画面幅への対応</span><span class="tag">AI引用対策</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
         <a class="card" href="hangai/">
           <div class="card__thumb"><img src="../assets/works/hangai-v2.webp" alt="株式会社 半谷のサイト画面" loading="lazy" decoding="async"></div>
           <div class="card__body">
@@ -247,72 +266,6 @@
             <h2 class="card__title">株式会社 半谷<span class="card__sub">農業施設工事</span></h2>
             <p class="card__role">デザインの刷新から制作、検索対策、採用ページと応募フォームまで</p>
             <div class="tags"><span class="tag">コーポレートサイト</span><span class="tag">デザイン刷新</span><span class="tag">検索対策</span><span class="tag">採用強化</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="kogure/">
-          <div class="card__thumb"><img src="../assets/works/kogure.webp" alt="木暮建築工房のサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2025</span></div>
-            <h2 class="card__title">木暮建築工房<span class="card__sub">住まいに、静かな品格を。</span></h2>
-            <p class="card__role">企画・設計から、デザイン・制作まで全工程</p>
-            <div class="tags"><span class="tag">アートディレクション</span><span class="tag">デザイン</span><span class="tag">文字組み</span><span class="tag">立体表現</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="satellite/">
-          <div class="card__thumb"><img src="../assets/works/satellite.webp" alt="サテライト一級建築士事務所のサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>コーポレートサイト / 一部ページ担当</span><span>2026</span></div>
-            <h2 class="card__title">サテライト一級建築士事務所<span class="card__sub">自分らしくいられる豊かさを、建築で。</span></h2>
-            <p class="card__role">「建築作品」「業務の流れ」「プロフィール」3ページのデザインと制作</p>
-            <div class="tags"><span class="tag">デザイン</span><span class="tag">文字組み</span><span class="tag">制作</span><span class="tag">WordPress</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="umiharuka/">
-          <div class="card__thumb"><img src="../assets/works/umiharuka.webp" alt="umiharukaのサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>宿泊予約サイト / 制作担当</span><span>2024</span></div>
-            <h2 class="card__title">umiharuka<span class="card__sub">sea side villa</span></h2>
-            <p class="card__role">いただいたデザインをもとにした制作（デザインは担当外）</p>
-            <div class="tags"><span class="tag">制作</span><span class="tag">写真の多いサイト</span><span class="tag">画面幅への対応</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="petit-marche/">
-          <div class="card__thumb"><img src="../assets/works/petitmarche.webp" alt="Petit Marchéのサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2024</span></div>
-            <h2 class="card__title">Petit Marché<span class="card__sub">cafe &amp; bakery</span></h2>
-            <p class="card__role">コンセプトづくり・デザイン・制作まで全工程</p>
-            <div class="tags"><span class="tag">ブランディング</span><span class="tag">デザイン</span><span class="tag">制作</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="kinari/">
-          <div class="card__thumb"><img src="../assets/works/salon-production.webp" alt="きなりのサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2025</span></div>
-            <h2 class="card__title">きなり<span class="card__sub">素材のままで、美しい。</span></h2>
-            <p class="card__role">コンセプトづくり・デザイン・制作まで全工程</p>
-            <div class="tags"><span class="tag">ブランディング</span><span class="tag">アートディレクション</span><span class="tag">デザイン</span><span class="tag">制作</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="hinode/">
-          <div class="card__thumb"><img src="../assets/works/hinode.webp" alt="日の出事務所のサイト画面" loading="lazy" decoding="async"></div>
-          <div class="card__body">
-            <div class="card__meta"><span>コーポレートサイト / 制作担当</span><span>2026</span></div>
-            <h2 class="card__title">日の出事務所<span class="card__sub">税理士法人 日本綜研</span></h2>
-            <p class="card__role">いただいたデザインをもとにした制作（デザインは担当外）</p>
-            <div class="tags"><span class="tag">制作</span><span class="tag">画面幅への対応</span></div>
             <span class="card__more">詳細を見る <span class="arrow"></span></span>
           </div>
         </a>
@@ -328,6 +281,75 @@
           </div>
         </a>
 
+        <a class="card" href="umiharuka/">
+          <div class="card__thumb"><img src="../assets/works/umiharuka.webp" alt="umiharukaのサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>宿泊予約サイト / 制作担当</span><span>2024</span></div>
+            <h2 class="card__title">umiharuka<span class="card__sub">sea side villa</span></h2>
+            <p class="card__role">いただいたデザインをもとにした制作（デザインは担当外）</p>
+            <div class="tags"><span class="tag">制作</span><span class="tag">写真の多いサイト</span><span class="tag">画面幅への対応</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
+        <a class="card" href="satellite/">
+          <div class="card__thumb"><img src="../assets/works/satellite.webp" alt="サテライト一級建築士事務所のサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>コーポレートサイト / 一部ページ担当</span><span>2026</span></div>
+            <h2 class="card__title">サテライト一級建築士事務所<span class="card__sub">自分らしくいられる豊かさを、建築で。</span></h2>
+            <p class="card__role">「建築作品」「業務の流れ」「プロフィール」3ページのデザインと制作</p>
+            <div class="tags"><span class="tag">デザイン</span><span class="tag">文字組み</span><span class="tag">制作</span><span class="tag">WordPress</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
+        <a class="card" href="hinode/">
+          <div class="card__thumb"><img src="../assets/works/hinode.webp" alt="日の出事務所のサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>コーポレートサイト / 制作担当</span><span>2026</span></div>
+            <h2 class="card__title">日の出事務所<span class="card__sub">税理士法人 日本綜研</span></h2>
+            <p class="card__role">いただいたデザインをもとにした制作（デザインは担当外）</p>
+            <div class="tags"><span class="tag">制作</span><span class="tag">画面幅への対応</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+      </div>
+      <h2 class="group-title" data-reveal>制作サンプル（自主制作）</h2>
+      <p class="group-lead" data-reveal>業種ごとの表現を試すために制作した、架空の事業者のサイトです。</p>
+      <div class="cards" data-reveal>
+        <a class="card" href="kogure/">
+          <div class="card__thumb"><img src="../assets/works/kogure.webp" alt="木暮建築工房のサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2025</span></div>
+            <h2 class="card__title">木暮建築工房<span class="card__sub">住まいに、静かな品格を。</span></h2>
+            <p class="card__role">企画・設計から、デザイン・制作まで全工程</p>
+            <div class="tags"><span class="tag">アートディレクション</span><span class="tag">デザイン</span><span class="tag">文字組み</span><span class="tag">立体表現</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
+        <a class="card" href="kinari/">
+          <div class="card__thumb"><img src="../assets/works/salon-production.webp" alt="きなりのサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2025</span></div>
+            <h2 class="card__title">きなり<span class="card__sub">素材のままで、美しい。</span></h2>
+            <p class="card__role">コンセプトづくり・デザイン・制作まで全工程</p>
+            <div class="tags"><span class="tag">ブランディング</span><span class="tag">アートディレクション</span><span class="tag">デザイン</span><span class="tag">制作</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
+        <a class="card" href="petit-marche/">
+          <div class="card__thumb"><img src="../assets/works/petitmarche.webp" alt="Petit Marchéのサイト画面" loading="lazy" decoding="async"></div>
+          <div class="card__body">
+            <div class="card__meta"><span>自主制作（ポートフォリオ）</span><span>2024</span></div>
+            <h2 class="card__title">Petit Marché<span class="card__sub">cafe &amp; bakery</span></h2>
+            <p class="card__role">コンセプトづくり・デザイン・制作まで全工程</p>
+            <div class="tags"><span class="tag">ブランディング</span><span class="tag">デザイン</span><span class="tag">制作</span></div>
+            <span class="card__more">詳細を見る <span class="arrow"></span></span>
+          </div>
+        </a>
+
         <a class="card" href="yamanoue/">
           <div class="card__thumb card__thumb--duo">
             <img src="../assets/works/yamanoue.webp" alt="やまのうえ農園のサイトをパソコンで表示した画面" loading="lazy" decoding="async">
@@ -338,20 +360,6 @@
             <h2 class="card__title">やまのうえ農園<span class="card__sub">大地のめぐみを、まっすぐに。</span></h2>
             <p class="card__role">コンセプトづくり・デザイン・制作まで全工程</p>
             <div class="tags"><span class="tag">ブランディング</span><span class="tag">アートディレクション</span><span class="tag">デザイン</span><span class="tag">制作</span><span class="tag">画面幅への対応</span></div>
-            <span class="card__more">詳細を見る <span class="arrow"></span></span>
-          </div>
-        </a>
-
-        <a class="card" href="hangul/">
-          <div class="card__thumb card__thumb--duo">
-            <img src="../assets/works/hangul.webp" alt="ハングル語学堂のサイトをパソコンで表示した画面" loading="lazy" decoding="async">
-            <img class="sp" src="../assets/works/hangul-sp.webp" alt="ハングル語学堂のサイトをスマートフォンで表示した画面" loading="lazy" decoding="async">
-          </div>
-          <div class="card__body">
-            <div class="card__meta"><span>ホームページ / リニューアル</span><span>2026</span></div>
-            <h2 class="card__title">ハングル語学堂<span class="card__sub">韓国語教室</span></h2>
-            <p class="card__role">デザインの刷新から制作、無料体験の申し込みフォーム、検索・AI引用対策まで</p>
-            <div class="tags"><span class="tag">ホームページ</span><span class="tag">リニューアル</span><span class="tag">デザイン</span><span class="tag">制作</span><span class="tag">申し込みフォーム</span><span class="tag">画面幅への対応</span><span class="tag">AI引用対策</span></div>
             <span class="card__more">詳細を見る <span class="arrow"></span></span>
           </div>
         </a>

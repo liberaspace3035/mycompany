@@ -133,6 +133,8 @@
   @media(max-width:680px){ .points, .points--3{ grid-template-columns:1fr; } }
 
   /* ---------- tables ---------- */
+  .table--fit{ min-width:0; }
+  .table--fit th{ width:11em; }
   .table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
   .table{ width:100%; border-collapse:collapse; font-size:14px; line-height:1.75; min-width:680px; }
   .table th, .table td{ text-align:left; vertical-align:top; padding:18px 16px 18px 0; border-top:1px solid var(--hair); }
@@ -344,7 +346,7 @@
           "name": "料金はどのように決まりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ページ数、デザインの方式、必要な機能、原稿・写真の準備状況によって決まります。150,000円を基準に、内容に応じて個別にお見積りします（無料）。"
+            "text": "ページ数、デザインの方式、必要な機能、原稿・写真の準備状況によって決まります。ライト150,000円〜・スタンダード380,000円〜・プレミアム800,000円〜を目安に、内容に応じて個別にお見積りします（無料）。"
           }
         },
         {
@@ -446,6 +448,14 @@
           <p class="point__desc">検索やAIから自然に見つけてもらえる状態を整え、広告だけに頼らない集客を目指します。</p>
         </div>
       </div>
+
+      <p class="sub-head" data-reveal>こんな方に向いています</p>
+      <ul class="list" data-reveal>
+        <li>スクール・教室、クリニック・治療院、住宅・不動産、宿泊施設など、「どこに頼むか」をお客さまが比べて選ぶ事業の方</li>
+        <li>ホームページはあるのに、問い合わせや予約につながっていない方</li>
+        <li>無料の作成サービスで作ったページから、独自のホームページに切り替えたい方</li>
+        <li>制作だけでなく、公開後の検索対策や更新まで同じ担当者に任せたい方</li>
+      </ul>
     </section>
 
     <!-- ===================== SOLUTIONS ===================== -->
@@ -574,15 +584,25 @@
         <table class="table">
           <tbody>
             <tr>
-              <th>制作費</th>
+              <th>ライト</th>
               <td><span class="amt">150,000<small>円〜</small></span></td>
-              <td>ページ数・デザイン・機能に応じて、個別にお見積りします（無料）。</td>
+              <td>5ページ程度。まずは会社やお店の情報をきちんと載せたい方に。公開後30日間の不具合は無償で対応し、操作マニュアルをお渡しします。</td>
+            </tr>
+            <tr>
+              <th>スタンダード</th>
+              <td><span class="amt">380,000<small>円〜</small></span></td>
+              <td>10ページ程度。ブログやお問い合わせで集客したい方に。公開後60日間の不具合は無償で対応し、1時間の操作説明を行います。</td>
+            </tr>
+            <tr>
+              <th>プレミアム</th>
+              <td><span class="amt">800,000<small>円〜</small></span></td>
+              <td>予約・採用ページなどの機能が必要な方に。公開後90日間の不具合は無償で対応し、2時間の操作説明と検索対策の初期設定を行います。</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <p class="sub-head" data-reveal>お見積りの際に確認すること</p>
+      <p class="sub-head" data-reveal>金額が変わる条件</p>
       <ul class="list" data-reveal>
         <li>必要なページと構成</li>
         <li>デザインの方式（テンプレートを活用するか、オリジナルか）</li>
@@ -593,6 +613,17 @@
         <li>公開後の運用には、<a href="../#maintenance">保守・運用プラン</a>（月8,000円〜）をご用意しています。</li>
         <li>小規模事業者持続化補助金などと併用できる場合があります。申請はお客様ご自身で行っていただき、書類作成のご相談に対応します（申請の代行および採択の保証はいたしかねます）。</li>
       </ul>
+
+      <p class="sub-head" data-reveal>対応範囲</p>
+      <div class="table-wrap" data-reveal>
+        <table class="table table--fit">
+          <tbody>
+            <tr><th>対応していること</th><td>構成づくり、デザイン、制作（WordPressのオリジナルテーマ、またはHTML）、お問い合わせフォーム、検索・AI引用対策の初期設定、公開作業、操作の説明</td></tr>
+            <tr><th>別途お見積り</th><td>予約・採用ページなどの機能追加、原稿の一からの執筆</td></tr>
+            <tr><th>対応していないこと</th><td>サイト上でのお金のやり取り（決済・ネットショップ）、写真や動画の撮影</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ===================== FLOW ===================== -->
@@ -636,6 +667,29 @@
           <p class="step__desc">公開後も数値をもとに改善を続けます。引き続き、制作者本人が担当いたします。</p>
         </li>
       </ol>
+
+      <p class="sub-head" data-reveal>ご依頼の前に決めておくとよいこと</p>
+      <ul class="list" data-reveal>
+        <li>ホームページで、誰に何をしてほしいか（問い合わせ、予約、応募、来店など）</li>
+        <li>お客さまがどんな言葉で探すか（例：「札幌 英会話教室 子ども」）</li>
+        <li>文章や写真を自分で用意できるか</li>
+        <li>公開後、誰が更新するか（社内で更新するか、任せるか）</li>
+        <li>今のサイトのドメインとサーバーの契約者が誰か</li>
+        <li>予算と、公開したい時期</li>
+      </ul>
+
+      <p class="sub-head" data-reveal>制作でよくある失敗と、その防ぎ方</p>
+      <div class="table-wrap" data-reveal>
+        <table class="table">
+          <thead><tr><th>よくある失敗</th><th>防ぎ方</th></tr></thead>
+          <tbody>
+            <tr><td>作り直したら、検索で出なくなった</td><td>ページのアドレスをできるだけ残し、変える場合は古いアドレスから新しいページへ自動で案内します。</td></tr>
+            <tr><td>料金や対象が画像の中にしかなく、AIに紹介されない</td><td>大事な情報は画像だけでなく、文章でも載せます。</td></tr>
+            <tr><td>公開後に更新できず、情報が古いままになる</td><td>ご自身で更新するページを決め、操作方法をご説明してからお引き渡しします。</td></tr>
+            <tr><td>見た目はきれいだが、問い合わせが来ない</td><td>どのページからでも、お問い合わせや予約にすぐ進めるようにします。</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <!-- ===================== FAQ ===================== -->
@@ -654,7 +708,7 @@
         </details>
         <details>
           <summary>料金はどのように決まりますか？</summary>
-          <p class="a">ページ数、デザインの方式、必要な機能、原稿・写真の準備状況によって決まります。150,000円を基準に、内容に応じて個別にお見積りします（無料）。</p>
+          <p class="a">ページ数、デザインの方式、必要な機能、原稿・写真の準備状況によって決まります。ライト150,000円〜・スタンダード380,000円〜・プレミアム800,000円〜を目安に、内容に応じて個別にお見積りします（無料）。</p>
         </details>
         <details>
           <summary>制作期間はどのくらいですか？</summary>
