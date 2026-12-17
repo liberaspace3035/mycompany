@@ -206,7 +206,7 @@
   .profile__role{ font-size:11px; letter-spacing:0.24em; color:var(--faint); font-weight:600; }
   .profile__name{ margin:10px 0 26px; font-size:clamp(26px,3vw,38px); font-weight:600; letter-spacing:0.04em; }
   .profile__roman{ display:block; margin-top:6px; font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:clamp(15px,1.5vw,19px); color:var(--muted); letter-spacing:0; }
-  .p a, .note a{ color:var(--ink); }
+  .p a, .note a, .table th a, .point__desc a{ color:var(--ink); }
   @media(max-width:680px){ .profile{ grid-template-columns:1fr; } .profile__mark{ width:120px; } }
 
   /* ---------- plain list ---------- */
@@ -453,7 +453,7 @@
         </div>
         <div class="point">
           <h3 class="point__title">何から手をつければよいか分からない</h3>
-          <p class="point__desc">30分の無料診断で現状をお見せし、改善の方向性をお伝えします。詳細診断では、優先順位をつけた改善計画にまとめます。</p>
+          <p class="point__desc"><a href="../diagnosis/">30分の無料AI診断</a>で現状をお見せし、改善の方向性をお伝えします。詳細診断では、優先順位をつけた改善計画にまとめます。</p>
         </div>
         <div class="point">
           <h3 class="point__title">対策の効果が見えない</h3>
@@ -651,7 +651,7 @@
           </thead>
           <tbody>
             <tr>
-              <th>無料診断（30分）</th>
+              <th><a href="../diagnosis/">無料AI診断（30分）</a></th>
               <td><span class="amt">0<small>円</small></span></td>
               <td>関連する3〜5のキーワードでAIに質問し、現在どのように紹介されているかを画面共有で確認します。簡易レポート（1ページ）付き。</td>
             </tr>
@@ -713,8 +713,8 @@
       <div data-reveal>
         <p class="p cta__text">まずは30分の無料診断で、御社が検索やAIでどのように紹介されているかをご確認ください。</p>
         <div class="cta__row">
-          <a class="btn" href="../../contact/?type=SEO%E3%83%BBAI%E5%BC%95%E7%94%A8%E5%AF%BE%E7%AD%96">お問い合わせフォームへ</a>
-          <a class="btn btn--ghost" href="../">サービスと料金の一覧</a>
+          <a class="btn" href="../diagnosis/">無料AI診断について</a>
+          <a class="btn btn--ghost" href="../../contact/?type=SEO%E3%83%BBAI%E5%BC%95%E7%94%A8%E5%AF%BE%E7%AD%96">お問い合わせフォームへ</a>
         </div>
       </div>
     </section>
