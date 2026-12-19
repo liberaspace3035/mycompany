@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>リニューアルで検索の評価を落とさない — 制作時に必ず確認しているSEOの技術チェックリスト | LiberaSpace</title>
-<meta name="description" content="サイトをリニューアルすると検索順位が落ちる。原因の多くは技術的な引き継ぎ漏れです。LiberaSpace が制作のたびに確認しているSEOの項目を、リニューアル・ページ設計・技術設定・表示速度・記事運用・信頼性の6分野に分けて公開します。">
+<title>サイトリニューアルで検索順位を落とさない方法 — 依頼前に確認したいSEOチェックリスト | LiberaSpace</title>
+<meta name="description" content="サイトリニューアルで検索順位が落ちる原因の多くは、URLの変更や評価されていた文章の削除といった引き継ぎ漏れです。依頼前に制作会社へ確認したい7つのことと、制作時に確認しているSEOの技術項目を、実際の数字とあわせて紹介します。">
 <link rel="canonical" href="https://www.liberaspace.net/blog/seo-checklist/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="リニューアルで検索の評価を落とさない — 制作時に必ず確認しているSEOの技術チェックリスト">
-<meta property="og:description" content="リニューアルで評価を落とさないために、制作のたびに確認しているSEOの技術項目を6分野に分けて公開します。">
+<meta property="og:title" content="サイトリニューアルで検索順位を落とさない方法 — 依頼前に確認したいSEOチェックリスト">
+<meta property="og:description" content="サイトリニューアルで検索順位が落ちる原因の多くは、URLの変更や評価されていた文章の削除といった引き継ぎ漏れです。依頼前に制作会社へ確認したい7つのことと、制作時に確認しているSEOの技術項目を、実際の数字とあわせて紹介します。">
 <meta property="og:site_name" content="LiberaSpace">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -22,17 +22,17 @@
     {
       "@type": "BlogPosting",
       "@id": "https://www.liberaspace.net/blog/seo-checklist/#article",
-      "headline": "リニューアルで検索の評価を落とさない — 制作時に必ず確認しているSEOの技術チェックリスト",
-      "description": "リニューアルで評価を落とさないために、制作のたびに確認しているSEOの技術項目を6分野に分けて公開します。",
+      "headline": "サイトリニューアルで検索順位を落とさない方法 — 依頼前に確認したいSEOチェックリスト",
+      "description": "サイトリニューアルで検索順位が落ちる原因の多くは、URLの変更や評価されていた文章の削除といった引き継ぎ漏れです。依頼前に制作会社へ確認したい7つのことと、制作時に確認しているSEOの技術項目を、実際の数字とあわせて紹介します。",
       "inLanguage": "ja",
       "datePublished": "2026-11-19",
-      "dateModified": "2026-11-19",
+      "dateModified": "2026-12-19",
       "mainEntityOfPage": "https://www.liberaspace.net/blog/seo-checklist/",
       "author": {
-        "@type": "Organization",
-        "@id": "https://www.liberaspace.net/#organization",
-        "name": "LiberaSpace",
-        "url": "https://www.liberaspace.net/"
+        "@type": "Person",
+        "name": "加藤 真生",
+        "jobTitle": "LiberaSpace 代表",
+        "url": "https://www.liberaspace.net/about/"
       },
       "publisher": {
         "@type": "Organization",
@@ -40,7 +40,7 @@
         "name": "LiberaSpace",
         "url": "https://www.liberaspace.net/"
       },
-      "keywords": "SEO, サイトリニューアル, 301リダイレクト, 構造化データ, リライト, E-E-A-T"
+      "keywords": "サイトリニューアル, SEO, 検索順位, 301リダイレクト, 構造化データ, リライト, AI検索"
     },
     {
       "@type": "BreadcrumbList",
@@ -60,7 +60,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "リニューアルで検索の評価を落とさない",
+          "name": "サイトリニューアルで検索順位を落とさない方法",
           "item": "https://www.liberaspace.net/blog/seo-checklist/"
         }
       ]
@@ -74,7 +74,23 @@
           "name": "リニューアルすると、検索順位は必ず下がりますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "必ずではありません。URLの維持、301リダイレクト、既存コンテンツの保持を押さえれば、大きな下落は防げます。公開後は Search Console で404とインデックス登録の状況を確認します。"
+            "text": "必ずではありません。URLをできるだけ変えない、変える場合は301リダイレクトする、評価されていた文章を削らない、の3つを守れば大きな下落は防げます。公開後2週間はSearch Consoleで404とインデックス登録の状況を確認します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "リニューアル後に順位が下がったら、まず何を確認しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Search Consoleで、どのページのどの検索語が下がったかを確認します。旧URLが404になっていないか、新しいページがインデックスに登録されているかを見て、原因がサイト側か、Googleのアップデートなど外部の変化かを切り分けます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Googleのアップデートで順位が動いたときはどうしますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "アップデートは完了まで数週間かかり、その間は順位が上下します。完了を待ってから、影響を受けたページと検索語を確認し、内容の不足を補います。途中の上下だけで大きく作り直すことはしません。"
           }
         },
         {
@@ -98,7 +114,7 @@
           "name": "AIに引用されるために、特別な対策は必要ですか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "土台は通常のSEOと同じです。会社情報やよくある質問を構造化データで整理し、誰が書いた情報かを明らかにすることが、検索とAIの両方に効きます。"
+            "text": "土台は通常のSEOと同じです。冒頭で答えを書く、一覧を表にする、よくある質問を入れる、誰が書いた情報かを明らかにする、の4つが検索とAIの両方に効きます。"
           }
         }
       ]
@@ -190,6 +206,7 @@
   .art__back .arrow{ width:22px; height:1px; background:var(--muted); transition:width .3s ease; }
   .art__back:hover{ color:var(--ink); }
   .art__back:hover .arrow{ width:34px; background:var(--ink); }
+  .art__meta a{ color:inherit; }
   .art__meta{ display:flex; flex-wrap:wrap; gap:14px 22px; font-size:11px; letter-spacing:0.2em;
     text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:26px; }
   .art__title{
@@ -315,6 +332,14 @@
   .tbl thead th{ border-top:none; padding-top:0; font-size:11px; letter-spacing:0.14em; color:var(--faint); font-weight:600; white-space:nowrap; }
   .tbl tbody th{ color:var(--ink); font-weight:600; white-space:nowrap; }
   .tbl tbody tr:last-child th, .tbl tbody tr:last-child td{ border-bottom:1px solid var(--hair); }
+  .tbl--qa tbody th{ white-space:normal; width:44%; }
+  @media(max-width:640px){
+    .tbl--qa{ min-width:0; }
+    .tbl--qa thead{ display:none; }
+    .tbl--qa tr, .tbl--qa tbody th, .tbl--qa td{ display:block; width:auto; }
+    .tbl--qa tbody th{ padding-bottom:4px; }
+    .tbl--qa td{ border-top:none; padding-top:0; }
+  }
   .faq{ margin:22px 0; }
   .faq details{ border-top:1px solid var(--hair); }
   .faq details:last-child{ border-bottom:1px solid var(--hair); }
@@ -352,18 +377,27 @@
 
         <div class="art__meta">
           <span>2026.11.19</span>
+          <span>更新 2026.12.19</span>
           <span>SEO</span>
-          <span>技術メモ</span>
+          <span>執筆：<a href="../../about/">加藤 真生</a></span>
         </div>
 
-        <h1 class="art__title">リニューアルで検索の評価を落とさない<br>— 制作時に必ず確認しているSEOの技術チェックリスト</h1>
+        <h1 class="art__title">サイトリニューアルで<br>検索順位を落とさない方法<br>— 依頼前に確認したいSEOチェックリスト</h1>
 
-        <p class="art__lead">サイトを作り直したら、検索からの流入が減った。よく聞く話ですが、原因の多くはデザインでも文章でもなく、<strong>技術的な引き継ぎ漏れ</strong>です。古いURLが404のまま残っている。canonical が実際とは違うURLを指している。確認用環境の noindex を本番で外し忘れている。どれも公開時に一度確認すれば防げます。先に結論を書くと、SEOで効くのは<strong>「何本書いたか」ではなく「評価を落とさない作り」と「伸びる記事に手を入れること」</strong>です。LiberaSpace が制作のたびに確認している項目を、そのまま公開します。</p>
+        <p class="art__lead">サイトを作り直したら、検索からの流入が減った。よく聞く話ですが、原因の多くはデザインでも文章でもなく、<strong>引き継ぎ漏れ</strong>です。先に結論を書くと、リニューアルで順位を落とさないために押さえることは3つです。</p>
+
+        <div class="note">
+          <p class="note__label">結論</p>
+          <p>① ページのアドレス（URL）はできるだけ変えない。変える場合は、古いアドレスから新しいアドレスへ301リダイレクトする<br>② 今のサイトで評価されている文章（ページのタイトル・説明文、事業内容や実績の説明）を削らない<br>③ 公開後2週間は、Search Consoleで404エラーとインデックス登録の状況を毎日確認する</p>
+        </div>
+
+        <p class="art__lead">この記事では、まず<strong>依頼する前に制作会社へ確認したい7つのこと</strong>を挙げ、そのあとにLiberaSpaceが制作のたびに確認している技術項目を、実際の数字とあわせて紹介します。</p>
 
         <nav class="toc" aria-label="目次">
           <p class="toc__label">Contents</p>
           <ol>
-            <li><a href="#overview">まず全体像：6分野のチェックリスト</a></li>
+            <li><a href="#ask">依頼する前に、制作会社へ確認したい7つのこと</a></li>
+            <li><a href="#overview">制作側の全体像：6分野のチェックリスト</a></li>
             <li><a href="#renewal">リニューアル時は、評価を引き継ぐことが最優先</a></li>
             <li><a href="#structure">ページ設計：1ページ1テーマ</a></li>
             <li><a href="#technical">技術設定：検索エンジンとAIに正しく読ませる</a></li>
@@ -379,7 +413,28 @@
 
       <div class="prose">
 
-        <h2 id="overview"><span class="n">01</span>まず全体像：6分野のチェックリスト</h2>
+        <h2 id="ask"><span class="n">01</span>依頼する前に、制作会社へ確認したい7つのこと</h2>
+
+        <p>リニューアルで順位が落ちるかどうかは、見積もりの段階でほぼ決まります。次の7つを聞いて、はっきり答えが返ってくるかを確認してください。</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--qa">
+            <thead>
+              <tr><th>確認すること</th><th>なぜ大事か</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>今のページのアドレスは変わりますか？</th><td>アドレスが変わると、積み上げた評価がいったんリセットされます。変える場合は301リダイレクトの対応表を作るかも確認します。</td></tr>
+              <tr><th>今のサイトで検索から人が来ているページを、事前に調べますか？</th><td>Search Consoleで流入の多いページと検索語を把握しておかないと、評価されている文章を気づかずに削ってしまいます。</td></tr>
+              <tr><th>ページのタイトルと説明文は、どう決めますか？</th><td>全ページ同じタイトル、キーワードを並べただけの説明文は、検索でもAIでも不利になります。</td></tr>
+              <tr><th>料金や対象など、大事な情報を文章で載せますか？</th><td>画像の中だけにある情報は、検索エンジンやAIが読み取れません。</td></tr>
+              <tr><th>構造化データ（会社情報・よくある質問など）は入りますか？</th><td>検索エンジンとAIに、会社の情報を正しく伝えるための目印です。</td></tr>
+              <tr><th>公開後、404やインデックスの状況を誰が確認しますか？</th><td>公開直後の2週間に問題を見つけられるかで、順位の戻り方が変わります。</td></tr>
+              <tr><th>Search ConsoleとGoogleアナリティクスは、誰のアカウントで登録しますか？</th><td>自社のアカウントで登録しておかないと、制作会社を変えたときにデータを引き継げません。</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="overview"><span class="n">02</span>制作側の全体像：6分野のチェックリスト</h2>
 
         <p>確認する項目は、大きく6つの分野に分かれます。分野ごとに、確認するタイミングも違います。</p>
 
@@ -399,7 +454,7 @@
           </table>
         </div>
 
-        <h2 id="renewal"><span class="n">02</span>リニューアル時は、評価を引き継ぐことが最優先</h2>
+        <h2 id="renewal"><span class="n">03</span>リニューアル時は、評価を引き継ぐことが最優先</h2>
 
         <p>長く運営してきたサイトには、URLごとに評価が積み上がっています。作り直しで一番避けたいのは、それをゼロに戻してしまうことです。</p>
 
@@ -413,7 +468,7 @@
 
         <p>表記の統一は見落とされがちです。<a href="../../works/hangai/">株式会社 半谷</a>のリニューアルでも、サイトのアドレス表記を1つに統一しました。同じページでも表記が何通りもあると、検索エンジンからは別々のページに見え、評価が分散するためです。</p>
 
-        <h2 id="structure"><span class="n">03</span>ページ設計：1ページ1テーマ</h2>
+        <h2 id="structure"><span class="n">04</span>ページ設計：1ページ1テーマ</h2>
 
         <ul>
           <li>1ページ1テーマ、1記事1テーマにする</li>
@@ -425,7 +480,7 @@
 
         <p>半谷では、1ページに4職種がまとまっていた採用情報を、施工管理・鉄骨加工・現場多能工・製図の職種別ページに分けました。「施工管理 求人」と検索した人が、その職種のページへ直接たどり着けるようにするためです。まとめページは一覧と入口の役割に絞り、内容の重複をなくしています。</p>
 
-        <h2 id="technical"><span class="n">04</span>技術設定：検索エンジンとAIに正しく読ませる</h2>
+        <h2 id="technical"><span class="n">05</span>技術設定：検索エンジンとAIに正しく読ませる</h2>
 
         <p>見た目には出ない部分ですが、検索結果での表示とAIからの引用に直接関わります。</p>
 
@@ -446,9 +501,25 @@
 
         <p>効果が分かりやすかったのが、<a href="../../works/hangul/">ハングル語学堂</a>です。旧サイトは全ページの title が同じで、教室の情報を伝える構造化データもありませんでした。リニューアルでは、9校それぞれの住所・電話番号・受付時間、コースと料金、よくある質問を構造化データで整理し、全ページの title と description を教室名と所在地が伝わる内容に改めました。キーワードを並べただけの記述は、Google のガイドラインでは逆効果になるため取り除いています。</p>
 
-        <p>リニューアル後、AI検索での引用率は5倍に、お問い合わせ数は約1.5倍に増えました。Google 検索での表示回数は約25％、1か月のクリック数は約20％向上しています。</p>
+        <p>公開後は、Search Consoleで表示は多いのにクリックが少ない記事を選び、一覧表・Q&amp;A・要点を先に書く形に書き直しました。公開直後と直近の各28日間（2026年9月28日〜10月25日／11月19日〜12月16日）で比べた結果は次のとおりです。</p>
 
-        <h2 id="speed"><span class="n">05</span>表示速度と使いやすさ</h2>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr><th>指標</th><th>公開直後 → 直近</th><th>変化</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>検索からのクリック数</th><td>417回 → 748回</td><td>約1.8倍</td></tr>
+              <tr><th>検索結果での表示回数</th><td>2.6万回 → 8.6万回</td><td>約3.3倍</td></tr>
+              <tr><th>GoogleのAI回答からのクリック数</th><td>49回 → 208回</td><td>約4.2倍</td></tr>
+              <tr><th>GoogleのAI回答での表示回数</th><td>5,080回 → 1.5万回</td><td>約3.0倍</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>出典：Google Search Console。AI回答＝GoogleのAIによる概要・AIモード。広告は使っていません。URLは旧サイトと同じまま移行したため、公開直後から評価を落とさずに始められました。</p>
+
+        <h2 id="speed"><span class="n">06</span>表示速度と使いやすさ</h2>
 
         <ul>
           <li>画像は圧縮し、表示サイズに合った大きさで WebP／AVIF を配信する</li>
@@ -460,7 +531,7 @@
 
         <p>速度は、一つの大きな施策より小さな改善の積み重ねで決まります。半谷では、写真をすべて軽い形式に変換し、外部から読み込んでいた部品を自社サイト側に移し、フォントの読み込み方も見直しました。</p>
 
-        <h2 id="articles"><span class="n">06</span>記事は本数より中身、新規よりリライト</h2>
+        <h2 id="articles"><span class="n">07</span>記事は本数より中身、新規よりリライト</h2>
 
         <h3>記事の作り方</h3>
         <ul>
@@ -488,7 +559,7 @@
           <p>新しい記事を書く前に、Search Console で10〜30位の記事を探してください。ゼロから1本書くより、すでに評価されている記事に足りない情報を足すほうが、少ない手間で順位が伸びます。</p>
         </div>
 
-        <h2 id="trust"><span class="n">07</span>誰が書いたかを明らかにする</h2>
+        <h2 id="trust"><span class="n">08</span>誰が書いたかを明らかにする</h2>
 
         <p>検索エンジンもAIも、出どころがはっきりした情報を優先します。</p>
 
@@ -499,12 +570,20 @@
           <li>実績は具体的な数字で書く。数字はクライアントに確認してから載せる</li>
         </ul>
 
-        <h2 id="faq"><span class="n">08</span>よくある質問</h2>
+        <h2 id="faq"><span class="n">09</span>よくある質問</h2>
 
         <div class="faq">
           <details>
             <summary>リニューアルすると、検索順位は必ず下がりますか？</summary>
-            <p>必ずではありません。URLの維持、301リダイレクト、既存コンテンツの保持を押さえれば、大きな下落は防げます。公開後は Search Console で404とインデックス登録の状況を確認します。</p>
+            <p>必ずではありません。URLをできるだけ変えない、変える場合は301リダイレクトする、評価されていた文章を削らない、の3つを守れば大きな下落は防げます。公開後2週間はSearch Consoleで404とインデックス登録の状況を確認します。</p>
+          </details>
+          <details>
+            <summary>リニューアル後に順位が下がったら、まず何を確認しますか？</summary>
+            <p>Search Consoleで、どのページのどの検索語が下がったかを確認します。旧URLが404になっていないか、新しいページがインデックスに登録されているかを見て、原因がサイト側か、Googleのアップデートなど外部の変化かを切り分けます。</p>
+          </details>
+          <details>
+            <summary>Googleのアップデートで順位が動いたときはどうしますか？</summary>
+            <p>アップデートは完了まで数週間かかり、その間は順位が上下します。完了を待ってから、影響を受けたページと検索語を確認し、内容の不足を補います。途中の上下だけで大きく作り直すことはしません。</p>
           </details>
           <details>
             <summary>記事は頻繁に更新したほうがいいですか？</summary>
@@ -516,11 +595,11 @@
           </details>
           <details>
             <summary>AIに引用されるために、特別な対策は必要ですか？</summary>
-            <p>土台は通常のSEOと同じです。会社情報やよくある質問を構造化データで整理し、誰が書いた情報かを明らかにすることが、検索とAIの両方に効きます。</p>
+            <p>土台は通常のSEOと同じです。冒頭で答えを書く、一覧を表にする、よくある質問を入れる、誰が書いた情報かを明らかにする、の4つが検索とAIの両方に効きます。</p>
           </details>
         </div>
 
-        <p>SEOは公開してから頑張るものと思われがちですが、実際には作る段階で8割が決まります。評価を落とさない形で作っておけば、その後の運用はずっと楽になります。自社サイトの現状が気になる方は、<a href="../../service/seo/">SEO・AI引用対策</a>の30分無料診断でご確認いただけます。</p>
+        <p>SEOは公開してから頑張るものと思われがちですが、実際には作る段階で8割が決まります。評価を落とさない形で作っておけば、その後の運用はずっと楽になります。リニューアルを検討中の方、自社サイトが検索やAIでどう紹介されているか気になる方は、<a href="../../service/diagnosis/">30分の無料AI診断</a>でご確認いただけます。</p>
 
       </div>
 
@@ -529,6 +608,7 @@
         <p class="cta__body">リニューアル時の引き継ぎから、公開後の定点観測とリライトまで対応しています。まずは30分の無料診断で、検索やAIでの現在の紹介状況をご確認ください。</p>
         <div class="cta__links">
           <a class="cta__link" href="../../service/seo/">SEO・AI引用対策 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../service/diagnosis/">無料AI診断 <span class="arrow"></span></a>
           <a class="cta__link" href="../../contact/">Contact <span class="arrow"></span></a>
           <a class="cta__link" href="../">Journal 一覧 <span class="arrow"></span></a>
         </div>
