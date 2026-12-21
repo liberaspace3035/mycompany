@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWSで動画販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴 | LiberaSpace</title>
+<title>AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴 | LiberaSpace</title>
 <meta name="description" content="1本20GBの動画を売るサイトを、Lightsail 1台とS3・CloudFront・SESで組みました。サムネはOAC・動画は署名URLという配信の作り分け、ブラウザから直接S3へ上げる設計、SESサンドボックスの罠、そして全ページ500になった .env の所有権問題まで、実際に踏んだ落とし穴の記録です。">
 <link rel="canonical" href="https://www.liberaspace.net/blog/aws-video-delivery/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="AWSで動画販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴">
+<meta property="og:title" content="AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴">
 <meta property="og:description" content="サムネはOAC・動画は署名URL、20GBはブラウザから直接S3へ。SESサンドボックスの罠と、全ページ500になった .env の所有権問題。">
 <meta property="og:site_name" content="LiberaSpace">
 <meta property="og:locale" content="ja_JP">
@@ -19,7 +19,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "AWSで動画販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴",
+  "headline": "AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴",
   "description": "S3・CloudFront・Lightsail・SES・IAM を組み合わせた動画販売サイトの構成と、本番運用で実際に踏んだ落とし穴。",
   "inLanguage": "ja",
   "datePublished": "2026-07-27",
@@ -272,7 +272,7 @@
           <span>インフラ</span>
         </div>
 
-        <h1 class="art__title">AWSで動画販売サイトを本番運用する<br>— S3・CloudFront・Lightsail・SESの組み方と落とし穴</h1>
+        <h1 class="art__title">AWSで動画配信・販売サイトを<br>本番運用する<br>— S3・CloudFront・Lightsail・SESの組み方と落とし穴</h1>
 
         <p class="art__lead">1本あたり最大20GBの動画をダウンロード販売するサイトを、AWS上で組みました。使ったのは S3・CloudFront・Lightsail・SES・IAM で、豪華な構成ではありません。それでも、<strong>買った人にだけ動画を渡す</strong>という一点を守るために、配信経路とアクセス権をかなり細かく設計する必要がありました。構成の考え方と、本番で実際に踏んだ落とし穴の記録です。案件の詳細は伏せ、技術的な内容だけを書いています。</p>
 

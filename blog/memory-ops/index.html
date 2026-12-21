@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>同じバグを二度踏ませない — プロジェクト単位のメモリー運用 | LiberaSpace</title>
+<title>Claude Codeのメモリー運用 — 同じバグを二度踏ませない、プロジェクト単位の書き残し方 | LiberaSpace</title>
 <meta name="description" content="AIはセッションが変われば前回の学びを忘れます。忘れさせないためには、その場で外部に書き出すしかない。LiberaSpace のプロジェクト別メモリー運用と、実際に書き残している落とし穴（String.replace の $$ 化け、stopPropagation の誤設計）の実例。">
 <link rel="canonical" href="https://www.liberaspace.net/blog/memory-ops/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="同じバグを二度踏ませない — プロジェクト単位のメモリー運用">
+<meta property="og:title" content="Claude Codeのメモリー運用 — 同じバグを二度踏ませない、プロジェクト単位の書き残し方">
 <meta property="og:description" content="AIはセッションが変われば前回の学びを忘れる。忘れさせないための書き出し運用と、実際に残している落とし穴の実例。">
 <meta property="og:site_name" content="LiberaSpace">
 <meta property="og:locale" content="ja_JP">
@@ -19,7 +19,7 @@
 {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
-  "headline": "同じバグを二度踏ませない — プロジェクト単位のメモリー運用",
+  "headline": "Claude Codeのメモリー運用 — 同じバグを二度踏ませない、プロジェクト単位の書き残し方",
   "description": "セッションをまたいで学びを引き継ぐためのメモリー運用と、実際に書き残している落とし穴の実例。",
   "inLanguage": "ja",
   "datePublished": "2026-07-27",
@@ -263,7 +263,7 @@
           <span>技術メモ</span>
         </div>
 
-        <h1 class="art__title">同じバグを二度踏ませない<br>— プロジェクト単位のメモリー運用</h1>
+        <h1 class="art__title">Claude Codeのメモリー運用<br>— 同じバグを二度踏ませない</h1>
 
         <p class="art__lead">AIとの作業でいちばんもったいないのは、<strong>前回半日かけて解決した問題を、次のセッションでまた半日かけて解決すること</strong>です。会話が終われば文脈は消えるため、放っておけば必ずそうなります。防ぐ方法はひとつ、その場で外に書き出しておくことです。LiberaSpace での書き残し方と、実際に残している落とし穴の中身を公開します。</p>
 
