@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>リニューアル後の効果測定 — KPIの決め方と、韓国語教室で実際に使っているKPI表 | LiberaSpace</title>
+<meta name="description" content="ホームページのリニューアル後、何を見れば効果が分かるのか。公開後4週間をベースラインにする理由、KPIの絞り方、施策ログの付け方を、名古屋の韓国語教室で実際に使っているKPI表とあわせて紹介します。">
+<link rel="canonical" href="https://www.liberaspace.net/blog/renewal-kpi/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="リニューアル後の効果測定 — KPIの決め方と、韓国語教室で実際に使っているKPI表">
+<meta property="og:description" content="ホームページのリニューアル後、何を見れば効果が分かるのか。公開後4週間をベースラインにする理由、KPIの絞り方、施策ログの付け方を、名古屋の韓国語教室で実際に使っているKPI表とあわせて紹介します。">
+<meta property="og:site_name" content="LiberaSpace">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.liberaspace.net/blog/renewal-kpi/#article",
+      "headline": "リニューアル後の効果測定 — KPIの決め方と、韓国語教室で実際に使っているKPI表",
+      "description": "ホームページのリニューアル後、何を見れば効果が分かるのか。公開後4週間をベースラインにする理由、KPIの絞り方、施策ログの付け方を、名古屋の韓国語教室で実際に使っているKPI表とあわせて紹介します。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "mainEntityOfPage": "https://www.liberaspace.net/blog/renewal-kpi/",
+      "author": {
+        "@type": "Person",
+        "name": "加藤 真生",
+        "jobTitle": "LiberaSpace 代表",
+        "url": "https://www.liberaspace.net/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.liberaspace.net/#organization",
+        "name": "LiberaSpace",
+        "url": "https://www.liberaspace.net/"
+      },
+      "keywords": "リニューアル, 効果測定, KPI, KGI, ベースライン, Search Console, 施策ログ"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.liberaspace.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Journal",
+          "item": "https://www.liberaspace.net/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "リニューアル後の効果測定とKPIの決め方",
+          "item": "https://www.liberaspace.net/blog/renewal-kpi/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.liberaspace.net/blog/renewal-kpi/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "KPIはいくつくらいがいいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "毎月無理なく記録できる数にします。この事例では7つに絞り、最終目標（申し込み数）と、そこにつながる検索の数字を組み合わせています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "公開前の数字と比べてはいけませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "参考にはなりますが、基準にはしません。サイトの作りもURLの評価も変わるため、公開直後の4週間をベースラインにしたほうが、施策の効果を正確に比べられます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "施策の効果は、いつ確認しますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "施策から4週後と8週後に確認します。検索の数字は日によって上下し、Googleが新しい内容を読み直すまでにも時間がかかるため、1〜2週間で判断しないようにしています。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#1A1B1F;
+    --muted:rgba(26,27,31,0.54);
+    --faint:rgba(26,27,31,0.34);
+    --hair:rgba(26,27,31,0.12);
+    --paper:#fbfaf8;
+    --panel:#f3f0ea;
+    --gut:clamp(24px,6vw,120px);
+    --measure:720px;
+    --wordmark-font:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --jp-serif:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html,body{ overflow-x:hidden; max-width:100%; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(120% 80% at 6% 96%, rgba(255,243,228,0.5), rgba(255,243,228,0) 44%),
+      radial-gradient(120% 80% at 94% 4%, rgba(255,241,226,0.46), rgba(255,241,226,0) 44%),
+      radial-gradient(150% 130% at 50% 40%, #fdfcfa 0%, #f7f5f1 72%, #f1eee8 100%);
+    background-attachment:fixed;
+  }
+  #bgfx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .ribbon{ position:absolute; border-radius:50%; }
+  .ribbon--body{
+    width:172vmax; height:52vmax; left:-26vmax; top:24%; transform:rotate(-30deg);
+    background:radial-gradient(ellipse 48% 52% at 50% 50%,
+      rgba(176,175,179,0.42), rgba(176,175,179,0.22) 48%, rgba(176,175,179,0.08) 70%, rgba(176,175,179,0) 82%);
+    filter:blur(62px);
+  }
+  .ribbon--core{
+    width:150vmax; height:34vmax; left:-16vmax; top:30%; transform:rotate(-31deg);
+    background:radial-gradient(ellipse 44% 50% at 50% 50%,
+      rgba(255,255,255,0.72), rgba(238,237,234,0.38) 40%, rgba(210,210,212,0.12) 66%, rgba(210,210,212,0) 80%);
+    filter:blur(44px);
+  }
+  .dotgrid{ position:absolute; top:-28px; left:-28px; width:46vw; height:40vw; max-width:640px; max-height:540px;
+    background-image:radial-gradient(rgba(26,27,31,0.14) 1px, transparent 1.7px);
+    background-size:17px 17px;
+    -webkit-mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%);
+    mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%); }
+  .grain{ position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:170px 170px; opacity:0.38; mix-blend-mode:overlay; }
+
+  .page{ position:relative; z-index:1; }
+
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px var(--gut);
+    transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+  }
+  .nav.scrolled{
+    background:rgba(251,250,248,0.72);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--hair);
+  }
+  .nav__brand{
+    font-family:var(--wordmark-font); font-weight:700; font-size:20px;
+    letter-spacing:-0.01em; color:var(--ink); text-decoration:none;
+  }
+  .nav__links{ display:flex; gap:clamp(16px,2.4vw,38px); align-items:center; }
+  .nav__links a{
+    font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; font-weight:600; transition:color .25s ease;
+  }
+  .nav__links a:hover{ color:var(--ink); }
+
+  .art{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:clamp(124px,18vh,190px) var(--gut) 0; }
+  .art__back{
+    display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:0.24em;
+    text-transform:uppercase; color:var(--muted); text-decoration:none; font-weight:600; margin-bottom:36px;
+  }
+  .art__back .arrow{ width:22px; height:1px; background:var(--muted); transition:width .3s ease; }
+  .art__back:hover{ color:var(--ink); }
+  .art__back:hover .arrow{ width:34px; background:var(--ink); }
+  .art__meta a{ color:inherit; }
+  .art__meta{ display:flex; flex-wrap:wrap; gap:14px 22px; font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:26px; }
+  .art__title{
+    font-family:var(--jp-serif); font-weight:600;
+    font-size:clamp(27px,4.6vw,50px); line-height:1.42; letter-spacing:0.005em;
+    text-wrap:pretty;
+  }
+  .art__lead{
+    margin-top:clamp(26px,4vh,40px); font-size:clamp(15px,1.5vw,17px); line-height:2.0;
+    color:var(--muted); text-wrap:pretty;
+  }
+  .art__rule{ height:1px; background:var(--hair); margin:clamp(44px,7vh,72px) 0 0; }
+
+  .toc{ margin:clamp(38px,6vh,56px) 0 0; padding:26px 30px; border:1px solid var(--hair); background:rgba(255,255,255,0.42); }
+  .toc__label{ font-size:11px; letter-spacing:0.26em; text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:16px; }
+  .toc ol{ list-style:none; counter-reset:toc; }
+  .toc li{ counter-increment:toc; margin:9px 0; padding-left:30px; position:relative; }
+  .toc li::before{ content:counter(toc,decimal-leading-zero); position:absolute; left:0; top:1px;
+    font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums; font-weight:600; }
+  .toc a{ color:var(--ink); text-decoration:none; font-size:14px; line-height:1.7; border-bottom:1px solid transparent; transition:border-color .25s ease; }
+  .toc a:hover{ border-bottom-color:var(--hair); }
+
+  .prose{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:0 var(--gut) clamp(60px,10vh,120px); }
+  .prose h2{
+    font-family:var(--jp-serif); font-weight:600; font-size:clamp(21px,2.8vw,29px);
+    line-height:1.55; letter-spacing:0.005em; margin:clamp(56px,8vh,86px) 0 22px; scroll-margin-top:90px;
+  }
+  .prose h2 .n{ display:block; font-family:var(--wordmark-font); font-style:italic; font-weight:500;
+    font-size:13px; letter-spacing:0.08em; color:var(--faint); margin-bottom:10px; }
+  .prose h3{ font-size:16px; font-weight:700; line-height:1.7; margin:clamp(32px,4.5vh,46px) 0 14px; letter-spacing:0.01em; }
+  .prose p{ font-size:15.5px; line-height:2.05; color:rgba(26,27,31,0.76); margin:18px 0; text-wrap:pretty; }
+  .prose strong{ color:var(--ink); font-weight:700; }
+  .prose a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--hair); transition:border-color .25s ease; }
+  .prose a:hover{ border-bottom-color:var(--ink); }
+  .prose ol{ margin:18px 0; padding-left:1.4em; }
+  .prose ol li{ font-size:15.5px; line-height:2.0; color:rgba(26,27,31,0.76); margin:10px 0; padding-left:4px; }
+  .prose ul{ margin:18px 0; padding-left:0; list-style:none; }
+  .prose ul li{ position:relative; padding-left:22px; font-size:15.5px; line-height:2.0; color:rgba(26,27,31,0.76); margin:10px 0; text-wrap:pretty; }
+  .prose ul li::before{ content:""; position:absolute; left:2px; top:15px; width:7px; height:1px; background:var(--faint); }
+  .prose code{ font-family:var(--mono); font-size:0.88em; background:rgba(26,27,31,0.055); padding:2px 6px; border-radius:2px; }
+  .prose pre{
+    font-family:var(--mono); font-size:12.5px; line-height:1.85; margin:26px 0;
+    padding:22px 24px; background:#1A1B1F; color:#e9e7e2; border-radius:2px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+  }
+  .prose pre code{ background:none; padding:0; font-size:inherit; }
+  .prose pre .c{ color:rgba(233,231,226,0.44); }
+  .prose pre .bad{ color:#e8a0a0; }
+  .prose pre .good{ color:#a8cf9a; }
+
+  .note{ margin:30px 0; padding:22px 26px; border-left:2px solid var(--ink); background:rgba(255,255,255,0.5); }
+  .note__label{ font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:10px; }
+  .note p{ margin:0; font-size:14.5px; line-height:1.95; }
+  .note p + p{ margin-top:12px; }
+
+  .roles{ margin:30px 0; border-top:1px solid var(--hair); }
+  .role{ display:grid; grid-template-columns:minmax(130px,180px) 1fr; gap:8px clamp(18px,3vw,40px);
+    padding:22px 0; border-bottom:1px solid var(--hair); align-items:start; }
+  .role__name{ font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:20px; line-height:1.3; }
+  .role__tools{ display:block; font-family:var(--sans); font-style:normal; font-size:10.5px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--faint); font-weight:600; margin-top:8px; }
+  .role__body{ font-size:14.5px; line-height:1.95; color:rgba(26,27,31,0.76); text-wrap:pretty; }
+  .role__body strong{ color:var(--ink); }
+  @media(max-width:600px){ .role{ grid-template-columns:1fr; gap:10px; } }
+
+  .cta{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:clamp(44px,7vh,72px) var(--gut) clamp(60px,10vh,110px); border-top:1px solid var(--hair); }
+  .cta__title{ font-family:var(--jp-serif); font-weight:600; font-size:clamp(19px,2.4vw,26px); line-height:1.6; }
+  .cta__body{ margin-top:16px; font-size:14.5px; line-height:2.0; color:var(--muted); text-wrap:pretty; }
+  .cta__links{ display:flex; flex-wrap:wrap; gap:14px 30px; margin-top:28px; }
+  .cta__link{ display:inline-flex; align-items:center; gap:11px; font-size:12px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--ink); font-weight:600; text-decoration:none; }
+  .cta__link .arrow{ width:30px; height:1px; background:var(--ink); transition:width .3s ease; }
+  .cta__link:hover .arrow{ width:48px; }
+
+  footer{ padding:36px var(--gut); border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+  footer a{ color:var(--muted); text-decoration:none; transition:color .25s ease; }
+  footer a:hover{ color:var(--ink); }
+
+  @media(min-width:900px){
+    .prose p, .prose ul li{ font-size:16.5px; }
+    .prose h3{ font-size:17px; }
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(18px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in{ opacity:1; transform:none; }
+  @media(prefers-reduced-motion:reduce){
+    [data-reveal]{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- スマートフォンのメニュー（ハンバーガー） ---------- */
+  .nav__toggle{ display:none; position:relative; z-index:2; width:44px; height:44px; margin-right:-10px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .nav__toggle span{ position:absolute; left:11px; right:11px; height:1.5px; background:var(--ink); transition:transform .3s ease, top .3s ease; }
+  .nav__toggle span:nth-child(1){ top:18px; }
+  .nav__toggle span:nth-child(2){ top:25px; }
+  .nav.open .nav__toggle span:nth-child(1){ top:21.5px; transform:rotate(45deg); }
+  .nav.open .nav__toggle span:nth-child(2){ top:21.5px; transform:rotate(-45deg); }
+  @media(max-width:680px){
+    .nav__toggle{ display:block; }
+    .nav__brand{ position:relative; z-index:2; }
+    .nav.open{ background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none; }
+    .nav .nav__links{ position:fixed; inset:0; z-index:1; flex-direction:column; align-items:flex-start; justify-content:center; gap:6px;
+      padding:96px var(--gut) 48px; background:var(--paper); overflow-y:auto;
+      opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
+    .nav.open .nav__links{ opacity:1; visibility:visible; transition:opacity .3s ease; }
+    .nav .nav__links a, .nav .nav__links a.nav__cta{ display:block !important; padding:14px 0 !important; border:0; border-radius:0; background:none;
+      font-family:var(--wordmark-font); font-size:30px; font-weight:500; letter-spacing:0.01em; text-transform:none; color:var(--ink) !important; }
+    .nav .nav__links a.nav__cta:hover{ background:none; }
+  }
+
+  /* ---------- 和文の改行 ----------
+     文節（語句）の途中では折り返さず、最終行が極端に短くならないよう整える。
+     見出しは行の長さを揃える。 */
+  p, li, dd, dt, td, th, summary, figcaption, blockquote, h1, h2, h3, h4{
+    line-break:strict; word-break:auto-phrase; overflow-wrap:break-word; text-wrap:pretty; }
+  h1, h2, h3{ text-wrap:balance; }
+  pre, pre *, code{ word-break:normal; text-wrap:nowrap; }
+
+  /* ---------- table / faq (seo-checklist) ---------- */
+  .tbl-wrap{ margin:26px 0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .tbl{ width:100%; min-width:560px; border-collapse:collapse; font-size:14px; line-height:1.8; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:14px 14px 14px 0; border-top:1px solid var(--hair); color:rgba(26,27,31,0.76); }
+  .tbl thead th{ border-top:none; padding-top:0; font-size:11px; letter-spacing:0.14em; color:var(--faint); font-weight:600; white-space:nowrap; }
+  .tbl tbody th{ color:var(--ink); font-weight:600; white-space:nowrap; }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td{ border-bottom:1px solid var(--hair); }
+  @media(max-width:640px){
+    .tbl--stack{ min-width:0; }
+    .tbl--stack thead{ display:none; }
+    .tbl--stack tr, .tbl--stack tbody th, .tbl--stack td{ display:block; width:auto; }
+    .tbl--stack tbody th{ padding-bottom:4px; white-space:normal; }
+    .tbl.tbl--stack td{ border-top:none; border-bottom:none; padding:2px 0; }
+    .tbl--stack td::before{ content:attr(data-label)"："; color:var(--faint); font-size:12px; margin-right:4px; }
+    .tbl--stack tr td:last-child{ padding-bottom:14px; }
+  }
+  .tbl--qa tbody th{ white-space:normal; width:44%; }
+  @media(max-width:640px){
+    .tbl--qa{ min-width:0; }
+    .tbl--qa thead{ display:none; }
+    .tbl--qa tr, .tbl--qa tbody th, .tbl--qa td{ display:block; width:auto; }
+    .tbl--qa tbody th{ padding-bottom:4px; }
+    .tbl--qa td{ border-top:none; padding-top:0; }
+  }
+  .faq{ margin:22px 0; }
+  .faq details{ border-top:1px solid var(--hair); }
+  .faq details:last-child{ border-bottom:1px solid var(--hair); }
+  .faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:18px 0; font-size:15.5px; font-weight:600; line-height:1.7; color:var(--ink); }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; font-family:var(--wordmark-font); font-size:22px; font-weight:400; color:var(--faint); line-height:1; transition:transform .3s ease; flex:none; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ margin:0 0 20px; }
+</style>
+</head>
+<body>
+  <div id="bgfx" aria-hidden="true">
+    <div class="ribbon ribbon--body"></div>
+    <div class="ribbon ribbon--core"></div>
+    <div class="dotgrid"></div>
+    <div class="grain"></div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="../../" class="nav__brand">LiberaSpace</a>
+    <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    <div class="nav__links" id="navLinks">
+      <a href="../../works/">Works</a>
+      <a href="../../service/">Service</a>
+      <a href="../">Journal</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <article>
+      <header class="art">
+        <a href="../" class="art__back"><span class="arrow"></span> Journal</a>
+
+        <div class="art__meta">
+          <span>2026.12.21</span>
+          <span>SEO・効果測定</span>
+          <span>執筆：<a href="../../about/">加藤 真生</a></span>
+        </div>
+
+        <h1 class="art__title">リニューアル後の効果測定<br>— KPIの決め方と、<br>実際に使っているKPI表</h1>
+
+        <p class="art__lead">リニューアルしたあと、「何が良くなったのか」を数字で説明できるでしょうか。先に結論を書きます。</p>
+
+        <div class="note">
+          <p class="note__label">結論</p>
+          <p>① ベースラインは公開前ではなく「公開後4週間」の実績で取る<br>② KPIは7つ程度に絞り、最終目標は問い合わせ・申し込み数に置く<br>③ 施策は理由と想定される効果と一緒に記録し、4週後・8週後に比べる</p>
+        </div>
+
+        <p class="art__lead">この記事では、名古屋の韓国語教室「ハングル語学堂」さまで実際に使っているKPI表と施策ログをもとに、効果測定の進め方を紹介します。</p>
+
+        <nav class="toc" aria-label="目次">
+          <p class="toc__label">Contents</p>
+          <ol>
+            <li><a href="#why">なぜ、公開後にKPIを決めるのか</a></li>
+            <li><a href="#baseline">ベースラインは「公開後4週間」で取る</a></li>
+            <li><a href="#kpi">KPIは7つに絞り、最終目標は申し込み数に置く</a></li>
+            <li><a href="#log">施策は「理由」と「想定される効果」と一緒に記録する</a></li>
+            <li><a href="#sheet">KPI表に入れておきたい項目</a></li>
+            <li><a href="#faq">よくある質問</a></li>
+          </ol>
+        </nav>
+
+        <div class="art__rule"></div>
+      </header>
+
+      <div class="prose">
+
+        <h2 id="why"><span class="n">01</span>なぜ、公開後にKPIを決めるのか</h2>
+
+        <p>リニューアルの目的は、見た目を新しくすることではなく、問い合わせや申し込みを増やすことです。ところが、公開したあとに何を見ればいいかを決めていないと、「アクセスは増えたけれど、申し込みは変わらない」「何が効いたのか分からない」という状態になりがちです。</p>
+        <p>そこで、公開後に追う数字（KPI）と、最終的に増やしたい数字（KGI）を先に決めておきます。施策のたびに数字を見比べられるので、次に何をするかを根拠をもって決められます。</p>
+
+        <h2 id="baseline"><span class="n">02</span>ベースラインは「公開後4週間」で取る</h2>
+
+        <p>比べる基準（ベースライン）は、公開直後の4週間の実績にしています。公開前の数字は、サイトの作りもURLの評価も違うため、比べる相手として正確ではないからです。ハングル語学堂さまのベースラインは次のとおりです。</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>指標</th><th>公開後4週間の実績</th><th>月間に換算</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>検索からのクリック数</th><td data-label="公開後4週間の実績">417回</td><td data-label="月間に換算">447回</td></tr>
+              <tr><th>検索結果での表示回数</th><td data-label="公開後4週間の実績">25,828回</td><td data-label="月間に換算">27,673回</td></tr>
+              <tr><th>クリック率</th><td data-label="公開後4週間の実績">1.6%</td><td data-label="月間に換算">—</td></tr>
+              <tr><th>平均掲載順位</th><td data-label="公開後4週間の実績">6.9位</td><td data-label="月間に換算">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>出典：Google Search Console（2026年9月28日〜10月25日）。月間の数字は、28日分を30日分に換算しています。</p>
+
+        <h2 id="kpi"><span class="n">03</span>KPIは7つに絞り、最終目標は申し込み数に置く</h2>
+
+        <p>追う数字が多すぎると、毎月の記録が続きません。ハングル語学堂さまでは、最終目標を無料体験の申し込み数に置き、そこにつながる数字を7つに絞っています。</p>
+        
+        <p><a href="../../works/hangul/">ハングル語学堂</a>さまでは、公開後4週間（2026年9月28日〜10月25日）をベースラインにして、次のKPIを毎月記録しています。</p>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>KPI</th><th>ベースライン</th><th>3月の目標</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>検索からのクリック数（月）</th><td data-label="ベースライン">447</td><td data-label="3月の目標">900</td></tr>
+              <tr><th>地域の検索語のうち、担当ページが5位以内の語数</th><td data-label="ベースライン">8</td><td data-label="3月の目標">10</td></tr>
+              <tr><th>教室ページのクリック数（月）</th><td data-label="ベースライン">185</td><td data-label="3月の目標">370</td></tr>
+              <tr><th>ブログのクリック率</th><td data-label="ベースライン">0.4%</td><td data-label="3月の目標">3.0%</td></tr>
+              <tr><th>いちばん表示の多い記事の、平均掲載順位とクリック率</th><td data-label="ベースライン">4.4位・0.3%</td><td data-label="3月の目標">3.0位・3.0%</td></tr>
+              <tr><th>ブログからお申し込みページへの移動数（月）</th><td data-label="ベースライン">計測を開始</td><td data-label="3月の目標">基準値の2倍</td></tr>
+              <tr><th>無料体験のお申し込み数（月）＝最終目標</th><td data-label="ベースライン">9月までの月平均</td><td data-label="3月の目標">基準値の1.3倍</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>出典：Google Search Console（クリック数は4週間の実績を30日分に換算）。検索の数字だけを追うと、アクセスは増えても申し込みが増えない、ということが起こります。最終目標を申し込み数に置き、そこにつながる数字をKPIにしています。</p>
+
+
+        <h2 id="log"><span class="n">04</span>施策は「理由」と「想定される効果」と一緒に記録する</h2>
+
+        <p>何をしたかだけでなく、なぜそうしたか、どうなるはずかを残しておくと、4週後に数字を見たときに次の手を決めやすくなります。実際の記録の一部です。</p>
+        <p>何をしたかだけでなく、なぜそうしたかを残しておくと、4週後に数字を見たときに次の手を決めやすくなります。実際の記録の一部です。</p>
+        <div class="tbl-wrap">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>対象</th><th>状況（リライト前4週間）</th><th>対応</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>ブログ「韓国語の数字」</th><td data-label="状況（リライト前4週間）">表示16,245回・平均3.9位なのに、クリック率0.4%。一覧が画像で、本文は約150字</td><td data-label="対応">一覧を文字の表にし、使い分け・時刻・覚え方・練習問題・よくある質問を追加</td></tr>
+              <tr><th>ブログ「ハングル検定」</th><td data-label="状況（リライト前4週間）">「ハングル検定 日程」で表示されているのに、中身が2022年のままでクリック0</td><td data-label="対応">2027年の日程・検定料・申し込み方法を文字と表で掲載</td></tr>
+              <tr><th>2本の記事</th><td data-label="状況（リライト前4週間）">同じ「ハングル検定 日程」で表示され、評価を取り合っていた</td><td data-label="対応">片方を「2つの試験の違い」の記事に変え、役割を分けた</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>こうして記録した施策を4週後・8週後に比べ、効いたものを他の記事にも広げていきます。</p>
+
+
+        <h2 id="sheet"><span class="n">05</span>KPI表に入れておきたい項目</h2>
+
+        <p>表計算ソフトで、次の列をそろえておくと、毎月の記録と振り返りが楽になります。</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--qa">
+            <thead>
+              <tr><th>列</th><th>入れる内容</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>KPIの名前</th><td>「検索からのクリック数（月）」のように、期間まで書く</td></tr>
+              <tr><th>計測方法</th><td>Search Console、Googleアナリティクス、教室や会社の集計表など、どこで見るか</td></tr>
+              <tr><th>良い方向</th><td>高いほど良いか、低いほど良いか（掲載順位は低いほど良い）</td></tr>
+              <tr><th>ベースラインと目標</th><td>公開後4週間の値と、3か月後・6か月後の目標</td></tr>
+              <tr><th>毎月の実績</th><td>月ごとに1列。入力する欄に色を付けておくと迷わない</td></tr>
+              <tr><th>施策ログ</th><td>別のシートに、日時・対象・内容・理由・想定される効果・効果の確認日</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq"><span class="n">06</span>よくある質問</h2>
+
+        <div class="faq">
+          <details>
+            <summary>KPIはいくつくらいがいいですか？</summary>
+            <p>毎月無理なく記録できる数にします。この事例では7つに絞り、最終目標（申し込み数）と、そこにつながる検索の数字を組み合わせています。</p>
+          </details>
+          <details>
+            <summary>公開前の数字と比べてはいけませんか？</summary>
+            <p>参考にはなりますが、基準にはしません。サイトの作りもURLの評価も変わるため、公開直後の4週間をベースラインにしたほうが、施策の効果を正確に比べられます。</p>
+          </details>
+          <details>
+            <summary>施策の効果は、いつ確認しますか？</summary>
+            <p>施策から4週後と8週後に確認します。検索の数字は日によって上下し、Googleが新しい内容を読み直すまでにも時間がかかるため、1〜2週間で判断しないようにしています。</p>
+          </details>
+        </div>
+
+        <p>KPIは、リニューアルの「その後」を決める道具です。公開前後に確認すること全体は<a href="../seo-checklist/">サイトリニューアルで検索順位を落とさない方法</a>に、この事例で行った対策と結果は<a href="../aio-case/">AIO対策の実例</a>にまとめています。</p>
+
+      </div>
+
+      <div class="cta">
+        <p class="cta__title">SEO・効果測定のご相談</p>
+        <p class="cta__body">リニューアル後のKPI設計から、毎月の記録と改善まで対応しています。まずは30分の無料AI診断で、今の状態を確認できます。</p>
+        <div class="cta__links">
+          <a class="cta__link" href="../../service/seo/">SEO・AI引用対策 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../service/diagnosis/">無料AI診断 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../contact/">Contact <span class="arrow"></span></a>
+          <a class="cta__link" href="../">Journal 一覧 <span class="arrow"></span></a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <span>© 2025 LiberaSpace</span>
+      <div>
+        <a href="../../">LiberaSpace Studio</a>
+      </div>
+      <span>HOKKAIDO / REMOTE</span>
+    </footer>
+
+  </div>
+
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    function onScroll(){ if(window.scrollY > 40) nav.classList.add("scrolled"); else nav.classList.remove("scrolled"); }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+    }else{
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
+    }
+  })();
+</script>
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    var btn = nav && nav.querySelector(".nav__toggle");
+    if(!btn) return;
+    function setOpen(open){
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    }
+    btn.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
+    nav.querySelectorAll(".nav__links a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && nav.classList.contains("open")){ setOpen(false); btn.focus(); } });
+    window.addEventListener("resize", function(){ if(window.innerWidth > 680 && nav.classList.contains("open")) setOpen(false); });
+  })();
+</script>
+</body>
+</html>
