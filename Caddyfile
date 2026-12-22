@@ -5,8 +5,13 @@
 
 	# /xxx/index.html → /xxx/ に301でまとめる（重複URLの整理）。
 	# file_server はリクエストのパスを書き換えずに index.html を返すので、ループしない。
+	@indexhtmlq {
+		path_regexp idxq ^(.*/)index\.html$
+		expression {query} != ""
+	}
+	redir @indexhtmlq {re.idxq.1}?{query} 301
 	@indexhtml path_regexp idx ^(.*/)index\.html$
-	redir @indexhtml {re.idx.1}{?query} 301
+	redir @indexhtml {re.idx.1} 301
 
 	file_server
 	encode zstd gzip
