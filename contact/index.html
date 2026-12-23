@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTSWV17KNB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TTSWV17KNB');</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact — お問い合わせ | LiberaSpace</title>
@@ -509,6 +512,7 @@
         .then(function(res){ return res.json(); })
         .then(function(r){
           if (r && r.ok) {
+            if (typeof gtag === 'function') { gtag('event', 'generate_lead', { form_name: 'contact' }); }
             form.reset();
             show('ok', 'お問い合わせを受け付けました',
               [t('ご入力のメールアドレス宛に、受付確認のメールをお送りしました。2〜3営業日以内にご連絡いたします。'), br(),
