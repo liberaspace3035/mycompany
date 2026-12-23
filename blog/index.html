@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://www.liberaspace.net/blog/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Journal — LiberaSpace">
-<meta property="og:description" content="Claude Code を使ったWeb制作・アプリ開発の進め方と、実際に踏んだ落とし穴の記録。">
+<meta property="og:description" content="Claude Code を使ったWeb制作・アプリ開発の進め方と、実際に経験した失敗の記録です。">
 <meta property="og:site_name" content="LiberaSpace">
 <meta property="og:locale" content="ja_JP">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -241,7 +241,7 @@
     <header class="intro">
       <p class="intro__eyebrow">LiberaSpace — Journal</p>
       <h1 class="intro__title">Journal<em>.</em></h1>
-      <p class="intro__lead">つくりながら考えたことの記録です。AIをどこまで制作に組み込み、どこを人が持つべきか。うまくいったやり方も、踏んだ落とし穴も、できるだけそのまま書いています。</p>
+      <p class="intro__lead">つくりながら考えたことの記録です。AIをどこまで制作に組み込み、どこを人が担うべきか。うまくいった方法も、実際に経験した失敗も、できるだけそのまま書いています。</p>
     </header>
 
     <!-- ===================== POSTS ===================== -->
@@ -349,7 +349,7 @@
           <div class="post__date">2026.07.27</div>
           <div>
             <h2 class="post__title">AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴</h2>
-            <p class="post__excerpt">1本20GBの動画を売るサイトを、月12ドルのサーバー1台とS3・CloudFrontで組みました。サムネはOAC・動画は署名URLという配信の作り分け、ブラウザから直接S3へ上げる設計、SESサンドボックスの罠、そして全ページ500になった .env の所有権問題まで。実際に踏んだ落とし穴の記録です。</p>
+            <p class="post__excerpt">1本20GBの動画を販売するサイトを、月12ドルのサーバー1台とS3・CloudFrontで構築しました。サムネイルはOAC・動画は署名URLという配信の作り分け、ブラウザから直接S3へアップロードする設計、SESサンドボックスの注意点、そして全ページが500エラーになった .env の所有権問題までを扱います。実際に経験した失敗の記録です。</p>
             <div class="post__tags">
               <span class="tag">AWS</span>
               <span class="tag">S3 / CloudFront</span>
@@ -365,7 +365,7 @@
           <div class="post__date">2026.07.27</div>
           <div>
             <h2 class="post__title">ハウススタイルを固定して量産する — 中小企業向け業務アプリ7本の作り方</h2>
-            <p class="post__excerpt">AIに毎回ゼロから考えさせると、毎回ちがうものが出てきます。ファイル構成・データの持ち方・デザイントークンを先に固定し、変えるのは業務ロジックとアクセント色だけにしました。端末の中だけで完結する業務アプリを7本つくった記録と、決め打ちにした理由です。</p>
+            <p class="post__excerpt">AIに毎回ゼロから考えさせると、毎回異なるものが出てきます。ファイル構成・データの持ち方・デザイントークンを先に固定し、変えるのは業務ロジックとアクセント色だけにしました。端末の中だけで完結する業務アプリを7本つくった記録と、あらかじめ仕様を固定した理由です。</p>
             <div class="post__tags">
               <span class="tag">業務アプリ</span>
               <span class="tag">localStorage</span>
@@ -380,7 +380,7 @@
           <div class="post__date">2026.07.27</div>
           <div>
             <h2 class="post__title">Claude Codeのメモリー運用 — 同じバグを二度踏ませない、プロジェクト単位の書き残し方</h2>
-            <p class="post__excerpt">前回半日かけて解決した問題を、次のセッションでまた半日かけて解決する。AIとの作業でいちばんもったいないのはこれです。防ぐ方法は、その場で外に書き出すことだけです。実際の書き方と、書き残している落とし穴2件を公開します。</p>
+            <p class="post__excerpt">前回半日かけて解決した問題を、次のセッションで再び半日かけて解決することになります。AIとの作業で最も無駄が大きいのは、この繰り返しです。防ぐには、その場で外部に書き出しておくことが有効です。実際の書き方と、書き残している落とし穴2件を公開します。</p>
             <div class="post__tags">
               <span class="tag">Claude Code</span>
               <span class="tag">メモリ運用</span>
@@ -395,7 +395,7 @@
           <div class="post__date">2026.07.27</div>
           <div>
             <h2 class="post__title">Claudeのモデル使い分けとコスト設計 — 司令塔はコードを書かない</h2>
-            <p class="post__excerpt">余白を1px直す作業と、業務をデータ構造に落とす設計を、同じ深さで考えさせる必要はありません。誰が考えて誰が書くかを先に決め、そのうえで思考の深さを別の軸として調整する。実際の設定と、分業がかえって損になる境目の話です。</p>
+            <p class="post__excerpt">余白を1px直す作業と、業務をデータ構造に落とす設計を、同じ深さで考えさせる必要はありません。誰が考えて誰が書くかを先に決め、そのうえで思考の深さを別の軸として調整します。実際の設定と、分業がかえって損になる境目を紹介します。</p>
             <div class="post__tags">
               <span class="tag">Claude Code</span>
               <span class="tag">モデル使い分け</span>
@@ -410,7 +410,7 @@
           <div class="post__date">2026.07.27</div>
           <div>
             <h2 class="post__title">Claude Codeのサブエージェントで制作を自動化する — 作らせて、検証させる3エージェント構成</h2>
-            <p class="post__excerpt">AIにWebサイトを作らせると、たいてい「動いてそう」で止まります。設計・実装・検査を1体にやらせないために、Claude Code のサブエージェントを Planner / Generator / Evaluator の3役に分け、実際のブラウザで受け入れ条件を1つずつ踏み直すところまでを1本の流れにしました。その構成と、運用して分かったことの記録です。</p>
+            <p class="post__excerpt">AIにWebサイトを作らせると、多くの場合「動いているように見える」段階で止まります。設計・実装・検査を1体に任せないために、Claude Code のサブエージェントを Planner / Generator / Evaluator の3役に分け、実際のブラウザで受け入れ条件を1つずつ確認し直すところまでを1本の流れにしました。その構成と、運用して分かったことの記録です。</p>
             <div class="post__tags">
               <span class="tag">Claude Code</span>
               <span class="tag">サブエージェント</span>
@@ -425,7 +425,7 @@
       <div class="soon" data-reveal>
         <p class="soon__label">About this journal</p>
         <ul>
-          <li>制作の現場で使っている仕組みと、実際に踏んだ失敗だけを書いています。</li>
+          <li>制作の現場で使っている仕組みと、実際に経験した失敗だけを書いています。</li>
           <li>手元で確認できる事実にもとづいて書き、確認できないことは書きません。</li>
         </ul>
       </div>
