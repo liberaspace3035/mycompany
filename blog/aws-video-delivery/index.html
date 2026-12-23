@@ -274,7 +274,7 @@
 
         <h1 class="art__title">AWSで動画配信・販売サイトを本番運用する<br>— S3・CloudFront・Lightsail・SESの組み方と落とし穴</h1>
 
-        <p class="art__lead">1本あたり最大20GBの動画をダウンロード販売するサイトを、AWS上で組みました。使ったのは S3・CloudFront・Lightsail・SES・IAM で、大がかりな構成ではありません。それでも、<strong>買った人にだけ動画を渡す</strong>という一点を守るために、配信経路とアクセス権を細かく設計する必要がありました。構成の考え方と、本番運用で実際に直面した落とし穴を紹介します。案件の詳細は伏せ、技術的な内容だけを書いています。</p>
+        <p class="art__lead">1本あたり最大20GBの動画をダウンロード販売するサイトを、AWS上で組みました。使ったのは S3・CloudFront・Lightsail・SES・IAM で、大がかりな構成ではありません。それでも、<strong>購入者にだけ動画を渡す</strong>という一点を守るために、配信経路とアクセス権を細かく設計する必要がありました。構成の考え方と、本番運用で実際に直面した落とし穴を紹介します。案件の詳細は伏せ、技術的な内容だけを書いています。</p>
 
         <nav class="toc" aria-label="目次">
           <p class="toc__label">Contents</p>
@@ -298,7 +298,7 @@
 
         <h2 id="overview"><span class="n">01</span>何を作ったか</h2>
 
-        <p>会員登録をして動画を購入し、ダウンロードするだけのサイトです。ただし動画のサイズが大きく、1本あたり最大20GBを想定しました。そして当然ながら、<strong>購入していない人に渡してはいけません</strong>。この2つが構成のほぼ全てを決めています。</p>
+        <p>会員登録をして動画を購入し、ダウンロードするだけのサイトです。ただし動画のサイズが大きく、1本あたり最大20GBを想定しました。そして当然ながら、<strong>未購入の方に渡してはいけません</strong>。この2つが構成のほぼ全てを決めています。</p>
 
         <div class="tblwrap">
           <table>
@@ -531,7 +531,7 @@ sudo systemctl reload php8.4-fpm</code></pre>
           <li><code>key:generate</code> は <strong><code>ubuntu</code> で実行</strong>。<code>.env</code> に書き込むため。<code>www-data</code> だと書けず、<code>APP_KEY</code> が空のまま500になります</li>
           <li>キャッシュ系（<code>config:cache</code> など）は <strong><code>sudo -u www-data</code> で実行</strong>。<code>storage/logs</code> が www-data 所有なので、ubuntu で実行すると <code>Permission denied</code> になります</li>
         </ul>
-        <p>「artisan は全部 sudo で」でも「全部 ubuntu で」でもうまくいかず、コマンドごとに使い分ける必要がありました。これは手順書に書いておかないと、次に作業する人が同じ問題に直面します。</p>
+        <p>「artisan は全部 sudo で」でも「全部 ubuntu で」でもうまくいかず、コマンドごとに使い分ける必要がありました。これは手順書に書いておかないと、次に作業する担当者が同じ問題に直面します。</p>
 
         <h2 id="handover"><span class="n">08</span>課金は誰が持つか — アカウントをまたぐ移管</h2>
 
@@ -548,7 +548,7 @@ sudo systemctl reload php8.4-fpm</code></pre>
           <li><strong>構築コマンド。</strong>CloudFront作成・CORS設定・Lightsail作成・SES状態確認を artisan コマンドにしてあります。手順書の中で「ここはこのコマンド」と書けるので、コンソールでの手作業を減らせます</li>
         </ul>
 
-        <p>また、手順書には<strong>「公式ドキュメントで確認できていない項目」を明記した節</strong>を作りました。署名URLの鍵をアプリがどの設定キーで読むか、certbot の正確な手順、IAMポリシーの過不足などです。<strong>分かっていないことを分かっていないと書いておく</strong>ほうが、あとから読む人にとっては安全です。</p>
+        <p>また、手順書には<strong>「公式ドキュメントで確認できていない項目」を明記した節</strong>を作りました。署名URLの鍵をアプリがどの設定キーで読むか、certbot の正確な手順、IAMポリシーの過不足などです。<strong>分かっていないことを分かっていないと書いておく</strong>ほうが、あとから読む方にとっては安全です。</p>
 
         <div class="note">
           <p class="note__label">公開前に必ず外すもの</p>
@@ -559,7 +559,7 @@ sudo systemctl reload php8.4-fpm</code></pre>
 
         <p>この構成を振り返って思うのは、<strong>費用をかけるべきところと、かけなくてよいところがはっきり分かれていた</strong>ということです。</p>
 
-        <p>サーバーは月12ドルの1台で足ります。冗長化もオートスケールもしていません。一方で、<strong>「買った人だけが動画を取得できる」という境界の設計には手を抜きませんでした</strong>。バケットは非公開のまま、配信はCloudFront経由、動画は期限付きの署名URL、権限は最小限のIAM。ここだけは削れません。</p>
+        <p>サーバーは月12ドルの1台で足ります。冗長化もオートスケールもしていません。一方で、<strong>「購入者だけが動画を取得できる」という境界の設計には手を抜きませんでした</strong>。バケットは非公開のまま、配信はCloudFront経由、動画は期限付きの署名URL、権限は最小限のIAM。ここだけは削れません。</p>
 
         <p>逆の作り方——立派な分散構成を組んだうえで、バケットを公開してURLを知っている人だけに頼る——のほうが、費用も高く、危険です。<strong>構成の規模と、守るべき境界の厳密さは、別々に決めてよい</strong>。それがいちばんの収穫でした。</p>
 
