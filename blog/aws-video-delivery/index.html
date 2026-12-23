@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴 | LiberaSpace</title>
-<meta name="description" content="1本20GBの動画を売るサイトを、Lightsail 1台とS3・CloudFront・SESで組みました。サムネはOAC・動画は署名URLという配信の作り分け、ブラウザから直接S3へ上げる設計、SESサンドボックスの罠、そして全ページ500になった .env の所有権問題まで、実際に踏んだ落とし穴の記録です。">
+<meta name="description" content="1本あたり最大20GBの動画を販売するサイトを、Lightsail 1台とS3・CloudFront・SESで構築しました。サムネイルはOAC・動画は署名URLという配信の使い分け、ブラウザから直接S3へアップロードする設計、SESサンドボックスの注意点、全ページが500エラーになった .env の所有権問題まで、本番運用で実際に直面した落とし穴を紹介します。">
 <link rel="canonical" href="https://www.liberaspace.net/blog/aws-video-delivery/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴">
-<meta property="og:description" content="サムネはOAC・動画は署名URL、20GBはブラウザから直接S3へ。SESサンドボックスの罠と、全ページ500になった .env の所有権問題。">
+<meta property="og:description" content="サムネイルはOAC・動画は署名URLで配信し、20GBの動画はブラウザから直接S3へアップロード。SESサンドボックスの注意点と、全ページが500エラーになった .env の所有権問題を紹介します。">
 <meta property="og:site_name" content="LiberaSpace">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "AWSで動画配信・販売サイトを本番運用する — S3・CloudFront・Lightsail・SESの組み方と落とし穴",
-  "description": "S3・CloudFront・Lightsail・SES・IAM を組み合わせた動画販売サイトの構成と、本番運用で実際に踏んだ落とし穴。",
+  "description": "S3・CloudFront・Lightsail・SES・IAM を組み合わせた動画販売サイトの構成と、本番運用で実際に直面した落とし穴を紹介します。",
   "inLanguage": "ja",
   "datePublished": "2026-07-27",
   "dateModified": "2026-07-27",
@@ -274,18 +274,18 @@
 
         <h1 class="art__title">AWSで動画配信・販売サイトを本番運用する<br>— S3・CloudFront・Lightsail・SESの組み方と落とし穴</h1>
 
-        <p class="art__lead">1本あたり最大20GBの動画をダウンロード販売するサイトを、AWS上で組みました。使ったのは S3・CloudFront・Lightsail・SES・IAM で、豪華な構成ではありません。それでも、<strong>買った人にだけ動画を渡す</strong>という一点を守るために、配信経路とアクセス権をかなり細かく設計する必要がありました。構成の考え方と、本番で実際に踏んだ落とし穴の記録です。案件の詳細は伏せ、技術的な内容だけを書いています。</p>
+        <p class="art__lead">1本あたり最大20GBの動画をダウンロード販売するサイトを、AWS上で組みました。使ったのは S3・CloudFront・Lightsail・SES・IAM で、大がかりな構成ではありません。それでも、<strong>買った人にだけ動画を渡す</strong>という一点を守るために、配信経路とアクセス権を細かく設計する必要がありました。構成の考え方と、本番運用で実際に直面した落とし穴を紹介します。案件の詳細は伏せ、技術的な内容だけを書いています。</p>
 
         <nav class="toc" aria-label="目次">
           <p class="toc__label">Contents</p>
           <ol>
             <li><a href="#overview">何を作ったか</a></li>
             <li><a href="#lightsail">なぜ EC2 ではなく Lightsail か</a></li>
-            <li><a href="#delivery">配信を2系統に分ける — サムネはOAC、動画は署名URL</a></li>
+            <li><a href="#delivery">配信を2系統に分ける — サムネイルはOAC、動画は署名URL</a></li>
             <li><a href="#upload">20GBの動画を、ブラウザから直接S3へ</a></li>
             <li><a href="#ses">SESの本当の壁はサンドボックス</a></li>
             <li><a href="#iam">IAMは「構築用」と「運用用」に分ける</a></li>
-            <li><a href="#pitfalls">デプロイで踏んだ4つの落とし穴</a></li>
+            <li><a href="#pitfalls">デプロイで直面した4つの落とし穴</a></li>
             <li><a href="#handover">課金は誰が持つか — アカウントをまたぐ移管</a></li>
             <li><a href="#closing">小さく作って、境界だけ厳密に</a></li>
           </ol>
@@ -298,7 +298,7 @@
 
         <h2 id="overview"><span class="n">01</span>何を作ったか</h2>
 
-        <p>会員登録して、動画を購入して、ダウンロードする。それだけのサイトです。ただし動画のサイズが大きく、1本あたり最大20GBを想定しました。そして当然ながら、<strong>買っていない人には渡してはいけない</strong>。この2つが構成のほぼ全てを決めています。</p>
+        <p>会員登録をして動画を購入し、ダウンロードするだけのサイトです。ただし動画のサイズが大きく、1本あたり最大20GBを想定しました。そして当然ながら、<strong>購入していない人に渡してはいけません</strong>。この2つが構成のほぼ全てを決めています。</p>
 
         <div class="tblwrap">
           <table>
@@ -308,8 +308,8 @@
             <tbody>
               <tr><td>アプリ</td><td>Laravel（PHP 8.4）</td><td>購入・権限・ダウンロード回数の管理</td></tr>
               <tr><td>サーバー</td><td>Lightsail（Ubuntu 24.04 / 2GB）</td><td>nginx + PHP-FPM + MySQL + Redis + Supervisor</td></tr>
-              <tr><td>保管</td><td>S3（東京・バージョニング有効）</td><td>動画とサムネの保管。公開アクセスはブロック</td></tr>
-              <tr><td>配信</td><td>CloudFront</td><td>サムネはOAC、動画は署名URL</td></tr>
+              <tr><td>保管</td><td>S3（東京・バージョニング有効）</td><td>動画とサムネイルの保管。公開アクセスはブロック</td></tr>
+              <tr><td>配信</td><td>CloudFront</td><td>サムネイルはOAC、動画は署名URL</td></tr>
               <tr><td>メール</td><td>Amazon SES</td><td>購入通知・問い合わせ・自動返信</td></tr>
               <tr><td>権限</td><td>IAM</td><td>構築用と運用用を2系統に分離</td></tr>
               <tr><td>ドメイン</td><td>Route 53 + certbot</td><td>DNSとSSL（Let's Encrypt）</td></tr>
@@ -317,32 +317,32 @@
           </table>
         </div>
 
-        <p class="tblnote">決済は PayPal（REST API + Webhook）。マネージドなコンテナ基盤やロードバランサーは使っていません。</p>
+        <p class="tblnote">決済は PayPal（REST API + Webhook）です。マネージドなコンテナ基盤やロードバランサーは使っていません。</p>
 
         <h2 id="lightsail"><span class="n">02</span>なぜ EC2 ではなく Lightsail か</h2>
 
-        <p>AWSでWebアプリを本番運用すると聞くと、EC2 + ALB + RDS あたりを思い浮かべる人が多いでしょう。今回それを選ばなかったのは、<strong>この案件の規模に対して過剰だったから</strong>です。</p>
+        <p>AWSでWebアプリを本番運用すると聞くと、EC2 + ALB + RDS のような構成を思い浮かべる方が多いかもしれません。今回それを選ばなかったのは、<strong>この案件の規模に対して過剰だったから</strong>です。</p>
 
-        <p>想定される同時アクセスは多くありません。重い処理はすべてS3とCloudFrontに逃がしてあるので、アプリサーバーがやるのは購入処理と管理画面だけです。それに対してALBとRDSを立てると、月額がひと桁変わります。</p>
+        <p>想定される同時アクセスは多くありません。重い処理はすべてS3とCloudFrontに任せているため、アプリサーバーが担うのは購入処理と管理画面だけです。それに対してALBとRDSを立てると、月額がひと桁変わります。</p>
 
         <p>Lightsail を選んだ理由は3つでした。</p>
 
         <ul>
-          <li><strong>月額が固定で読める。</strong>2GBメモリのプランで月12ドル。見積もりに載せやすく、クライアントにも説明しやすい</li>
-          <li><strong>1台に全部入る。</strong>nginx、PHP-FPM、MySQL、Redis、Supervisor（キューワーカー）、cron を1インスタンスに同居させています。この規模なら分ける理由がない</li>
-          <li><strong>引き継ぎやすい。</strong>普通のUbuntuサーバーなので、あとから別の人が触っても驚きが少ない</li>
+          <li><strong>月額が固定で読める。</strong>2GBメモリのプランで月12ドル。見積もりに載せやすく、お客様にも説明しやすい金額です</li>
+          <li><strong>1台に全部入る。</strong>nginx、PHP-FPM、MySQL、Redis、Supervisor（キューワーカー）、cron を1インスタンスに同居させています。この規模であれば、分ける理由がありません</li>
+          <li><strong>引き継ぎやすい。</strong>普通のUbuntuサーバーなので、あとから別の担当者が引き継いでも、戸惑いにくい構成です</li>
         </ul>
 
         <div class="note">
           <p class="note__label">トレードオフ</p>
-          <p>当然、冗長化はされていません。このインスタンスが落ちればサイトは止まります。スケールアウトもできません。<strong>トラフィックが増えたら EC2 + ALB へ組み替える前提</strong>で、その判断ラインを最初に決めておく、という割り切りです。「将来のために今から分散構成にしておく」は、たいてい払い損になります。</p>
+          <p>当然、冗長化はされていません。このインスタンスが落ちればサイトは止まります。スケールアウトもできません。<strong>トラフィックが増えたら EC2 + ALB へ組み替える前提</strong>で、その判断ラインを最初に決めておく、という割り切りです。「将来のために今から分散構成にしておく」方法は、この規模では費用に見合わないことが多いと考えています。</p>
         </div>
 
         <h3>静的IPは必ず割り当てる</h3>
-        <p>Lightsail で最初に踏んだのがこれです。インスタンスを作っただけだと公開IPは動的で、<strong>再起動すると変わります</strong>。検証用のURLをクライアントに共有したあとにIPが変わり、「サイトが見られない」という連絡をもらって気づきました。</p>
-        <p>Networking から静的IPを作成してアタッチすれば固定されます。無料枠の範囲内（アタッチされている限り課金なし）なので、<strong>インスタンスを作ったらその場で必ず付ける</strong>のが正解です。</p>
+        <p>Lightsail で最初につまずいたのがこの点です。インスタンスを作っただけだと公開IPは動的で、<strong>再起動すると変わります</strong>。検証用のURLをクライアントに共有したあとにIPが変わり、「サイトが見られない」というご連絡をいただいて気づきました。</p>
+        <p>Networking から静的IPを作成してアタッチすれば固定されます。無料枠の範囲内（アタッチされている限り課金なし）なので、<strong>インスタンスを作ったらその場で必ず付ける</strong>のが確実です。</p>
 
-        <h2 id="delivery"><span class="n">03</span>配信を2系統に分ける — サムネはOAC、動画は署名URL</h2>
+        <h2 id="delivery"><span class="n">03</span>配信を2系統に分ける — サムネイルはOAC、動画は署名URL</h2>
 
         <p>ここが設計の中心です。同じS3バケットに置いてあっても、<strong>サムネイルと動画では要求されるアクセス制御がまったく違います</strong>。</p>
 
@@ -368,7 +368,7 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem</code></pre>
 
         <p>作った公開鍵を CloudFront コンソールの <strong>Public keys</strong> に登録して公開鍵IDを受け取り、それを <strong>Key groups</strong> にまとめます。あとは動画配信用ビヘイビアの <strong>Restrict Viewer Access</strong> を Yes にして、そのキーグループを指定するだけです。秘密鍵はアプリ側が署名生成に使います。</p>
 
-        <p><strong>秘密鍵は絶対にリポジトリに入れない</strong>こと。入れた時点で、鍵の意味がなくなります。</p>
+        <p><strong>秘密鍵は、決してリポジトリに入れない</strong>ようにします。入れた時点で、鍵の意味がなくなります。</p>
 
         <div class="note">
           <p class="note__label">なぜ S3 の署名URLではなく CloudFront の署名URLか</p>
@@ -386,12 +386,12 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem</code></pre>
         <p>この方式では、次の2つが必要になります。</p>
 
         <h3>1. S3バケットのCORS設定</h3>
-        <p>ブラウザから直接PUTするので、当然クロスオリジンになります。許可オリジンに本番ドメインを入れておかないと、開発環境では通ったのに本番で全部弾かれる、という事故になります。今回はこの設定を artisan コマンド化して、<strong>ドメインを引数で渡すだけ</strong>にしました。</p>
+        <p>ブラウザから直接PUTするので、当然クロスオリジンになります。許可オリジンに本番ドメインを入れておかないと、開発環境では通ったのに本番ですべて拒否される、という事態になります。今回はこの設定を artisan コマンド化して、<strong>ドメインを引数で渡すだけ</strong>にしました。</p>
 
         <pre><code>php artisan infra:setup-bucket-cors --origin=https://(本番ドメイン)</code></pre>
 
         <h3>2. IAMのマルチパート系アクション</h3>
-        <p>これが忘れやすい。<code>PutObject</code> だけでは足りません。マルチパートアップロードには専用のアクションが必要です。</p>
+        <p>これは忘れやすい点です。<code>PutObject</code> だけでは足りません。マルチパートアップロードには専用のアクションが必要です。</p>
 
         <pre><code>"Action": [
   "s3:PutObject", "s3:GetObject", "s3:DeleteObject", "s3:ListBucket",
@@ -400,7 +400,7 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem</code></pre>
   <span class="good">"s3:AbortMultipartUpload"</span>
 ]</code></pre>
 
-        <p>特に <code>AbortMultipartUpload</code> は、アップロードが途中で失敗したときの後始末に使われます。これが無いと、<strong>中断された不完全なパートがバケットに残り続けて課金されます</strong>。動くかどうかのテストでは気づきにくく、請求で気づくタイプの漏れです。</p>
+        <p>特に <code>AbortMultipartUpload</code> は、アップロードが途中で失敗したときの後始末に使われます。これが無いと、<strong>中断された不完全なパートがバケットに残り続けて課金されます</strong>。動くかどうかのテストでは気づきにくく、請求を見て初めて気づく種類の漏れです。</p>
 
         <h2 id="ses"><span class="n">05</span>SESの本当の壁はサンドボックス</h2>
 
@@ -416,19 +416,19 @@ openssl rsa -pubout -in private_key.pem -out public_key.pem</code></pre>
         <p>本番運用にはまったく足りないため、解除申請が必要です。ただ、そこに至るまでに事故が2つ起きました。</p>
 
         <h3>事故1：メール確認を有効にすると、誰も登録できなくなる</h3>
-        <p>新規登録時にメールアドレス確認を必須にする機能があります。これを本番で有効にすると、どうなるか。</p>
-        <p><strong>新規登録者のアドレスは、当然まだSESに検証登録されていません。</strong>つまり確認メールが送信拒否される。届かないので確認できず、確認できないので登録が完了しない。<strong>サンドボックス中は、この機能を有効にした瞬間に新規登録が完全に不能になります。</strong></p>
-        <p>対処は単純です。<strong>サンドボックス解除が承認されるまでメール確認機能は無効のままにする</strong>。承認後に有効化する、と決めておくだけです。ただ、事前に気づかなければ「登録できません」という問い合わせで初めて発覚します。</p>
+        <p>新規登録時にメールアドレス確認を必須にする機能があります。これを本番で有効にすると、どうなるでしょうか。</p>
+        <p><strong>新規登録者のアドレスは、当然まだSESに検証登録されていません。</strong>つまり、確認メールは送信を拒否されます。届かないので確認できず、確認できないので登録が完了しません。<strong>サンドボックス中は、この機能を有効にした瞬間に新規登録が一切できなくなります。</strong></p>
+        <p>対処は単純です。<strong>サンドボックス解除が承認されるまでメール確認機能は無効のままにし</strong>、承認後に有効化すると決めておくだけです。ただ、事前に気づかなければ「登録できません」という問い合わせで初めて発覚します。</p>
 
         <h3>事故2：1通の中に未検証アドレスが混ざると、全員に届かない</h3>
-        <p>問い合わせがあったとき、管理者全員に通知メールを送る実装にしていました。コードにするとこうです。</p>
+        <p>問い合わせがあったとき、管理者全員に通知メールを送る実装にしていました。コードにすると次のとおりです。</p>
 
         <pre><code><span class="c">// 管理者全員を宛先にして「1通」送る</span>
 Mail::to($admins-&gt;all())-&gt;send(new ContactNotification($contact));</code></pre>
 
         <p>これはSESのサンドボックス下で危険です。宛先リストの中に<strong>未検証のアドレスが1つでも含まれていると、その送信リクエスト全体が拒否されます</strong>。結果、同じ宛先リストに入っていた<strong>検証済みのアドレスにも届きません</strong>。</p>
 
-        <p>管理者を1人追加しただけで、それまで届いていた通知が全部止まる。原因が「追加した人」ではなく「送り方」にあるので、調べ始める場所を間違えやすい事故でした。</p>
+        <p>管理者を1人追加しただけで、それまで届いていた通知がすべて止まります。原因が「追加した人」ではなく「送り方」にあるので、調べ始める場所を間違えやすい事故でした。</p>
 
         <pre><code><span class="c">// 宛先ごとにループして送れば、失敗を1件に閉じ込められる</span>
 foreach ($admins as $admin) {
@@ -439,15 +439,15 @@ foreach ($admins as $admin) {
     }
 }</code></pre>
 
-        <p>あわせて、<strong>問い合わせの本文は必ずDBに保存して管理画面から読めるように</strong>しました。メールはあくまで通知手段で、記録の本体ではない。この分離をしておくと、送信が失敗しても内容だけは確実に残ります。</p>
+        <p>あわせて、<strong>問い合わせの本文は必ずDBに保存して管理画面から読めるように</strong>しました。メールはあくまで通知手段で、記録の本体ではありません。この分離をしておくと、送信が失敗しても内容だけは確実に残ります。</p>
 
         <h3>解除申請と、送信元ドメイン</h3>
         <p>サンドボックス解除は、SESコンソールの Account dashboard から <strong>Request production access</strong> で申請します。用途（Transactional）、サイトURL、連絡先を書いて送ると、初回の応答は24時間以内に来ます。</p>
-        <p>もうひとつ注意したいのが送信元です。検証さえ通せば Gmail などのアドレスでも送れてしまいますが、<strong>受信側のDMARC判定で迷惑メール扱いになりやすい</strong>。本番ドメインが決まったら、ドメイン検証とDKIMを設定して、送信元をそのドメインのアドレスに揃えるべきです。</p>
+        <p>もうひとつ注意したいのが送信元です。検証さえ通せば Gmail などのアドレスでも送れてしまいますが、<strong>受信側のDMARC判定で迷惑メール扱いになりやすい</strong>点に注意が必要です。本番ドメインが決まったら、ドメイン検証とDKIMを設定して、送信元をそのドメインのアドレスに揃えるべきです。</p>
 
         <h2 id="iam"><span class="n">06</span>IAMは「構築用」と「運用用」に分ける</h2>
 
-        <p>AWSでいちばん危ないのは、<strong>作るための強い権限を、そのままアプリに持たせてしまう</strong>ことだと思っています。今回は最初から2系統に分けました。</p>
+        <p>AWSでいちばん危ないのは、<strong>作るための強い権限を、そのままアプリに持たせてしまう</strong>ことだと考えています。今回は最初から2系統に分けました。</p>
 
         <div class="roles">
           <div class="role">
@@ -489,16 +489,16 @@ foreach ($admins as $admin) {
 
         <p>そして納品前に必ずやることが2つあります。<strong>構築用の権限を外すこと</strong>と、<strong>アクセスキーをローテーションすること</strong>です。</p>
 
-        <p>特に後者が重要です。開発中に認証情報をチャットやメールで受け渡すことは、現実にはあります。その瞬間に、そのキーは<strong>「漏れた可能性がある」ものとして扱うべき</strong>です。動いているから大丈夫、ではなく、納品のタイミングで機械的に作り直す。手順書のチェックリストに入れておかないと、まず忘れます。</p>
+        <p>特に後者が重要です。開発中に認証情報をチャットやメールで受け渡すことは、現実にはあります。その瞬間に、そのキーは<strong>「漏れた可能性がある」ものとして扱うべき</strong>です。「動いているから問題ない」とは考えず、納品のタイミングで機械的に作り直します。手順書のチェックリストに入れておかないと、忘れやすい作業です。</p>
 
-        <h2 id="pitfalls"><span class="n">07</span>デプロイで踏んだ4つの落とし穴</h2>
+        <h2 id="pitfalls"><span class="n">07</span>デプロイで直面した4つの落とし穴</h2>
 
-        <p>ここからは、AWSというより Ubuntu + nginx + PHP-FPM の運用で踏んだものです。どれも原因が分かれば一瞬ですが、分かるまでが長かった。</p>
+        <p>ここからは、AWSというより Ubuntu + nginx + PHP-FPM の運用で踏んだものです。どれも原因が分かればすぐに直せますが、特定までに時間がかかりました。</p>
 
         <h3>1. <code>.env</code> の所有権が変わって、全ページ500</h3>
-        <p>これが最悪でした。サーバー上で <code>.env</code> を少し直そうと、<code>ubuntu</code> ユーザーで <code>sed -i</code> をかけた。それだけです。</p>
-        <p>ところが <code>sed -i</code> は<strong>ファイルを書き換えるのではなく、作り直します</strong>。結果、所有グループが <code>www-data</code> から <code>ubuntu</code> に変わる。<code>.env</code> のパーミッションは 640 なので、<strong>グループが変わった瞬間に php-fpm（www-data）が読めなくなります</strong>。</p>
-        <p>そこから先の壊れ方が分かりにくい。環境変数が全部NULLになり、設定が全部デフォルト値になり、<strong><code>DB_CONNECTION</code> が未設定なので SQLite にフォールバックし</strong>、存在しないSQLiteファイルを掴んで全ページ500。ログに出るのは <code>SQLiteConnector</code> のエラーです。MySQLの設定は1文字も変えていないのに。</p>
+        <p>最も影響が大きかったのがこれです。サーバー上で <code>.env</code> を少し直そうと、<code>ubuntu</code> ユーザーで <code>sed -i</code> をかけただけでした。</p>
+        <p>ところが <code>sed -i</code> は<strong>ファイルを書き換えるのではなく、作り直します</strong>。結果、所有グループが <code>www-data</code> から <code>ubuntu</code> に変わります。<code>.env</code> のパーミッションは 640 なので、<strong>グループが変わった瞬間に php-fpm（www-data）が読めなくなります</strong>。</p>
+        <p>そこから先の壊れ方が、分かりにくいものでした。環境変数が全部NULLになり、設定が全部デフォルト値になり、<strong><code>DB_CONNECTION</code> が未設定なので SQLite にフォールバックし</strong>、存在しないSQLiteファイルを参照して、全ページが500エラーになりました。ログに出るのは <code>SQLiteConnector</code> のエラーです。MySQLの設定は1文字も変えていないにもかかわらず、です。</p>
 
         <pre><code><span class="c"># 切り分け：www-data から見て何が見えているか</span>
 sudo -u www-data php artisan about   <span class="c"># Database が sqlite なら確定</span>
@@ -508,14 +508,14 @@ sudo -u www-data head -c1 .env       <span class="c"># そもそも読めるか<
 <span class="good">sudo chown ubuntu:www-data .env && sudo chmod 640 .env</span></code></pre>
 
         <h3>2. <code>reload</code> では設定が反映されない</h3>
-        <p>本番のPHPは <code>opcache.validate_timestamps=0</code> にしています。ファイルの更新時刻を毎回見に行かない設定で、性能のためには正しい。ただしこれは、<strong>ファイルを更新しても自動では反映されない</strong>ということでもあります。</p>
+        <p>本番のPHPは <code>opcache.validate_timestamps=0</code> にしています。ファイルの更新時刻を毎回見に行かない設定で、性能面では適切な設定です。ただしこれは、<strong>ファイルを更新しても自動では反映されない</strong>ということでもあります。</p>
         <p>コードを更新したときは <code>systemctl reload php8.4-fpm</code> で足ります。しかし<strong>環境変数やPHP側の設定を変えたときは、reload では反映されませんでした</strong>。<code>restart</code> が必要です。</p>
         <p>厄介なのは、コマンドがエラーを出さないことです。「デプロイは成功した、でも変更が反映されていない」という、いちばん疑いにくい状態になります。</p>
 
         <h3>3. <code>route:cache</code> の実行順序</h3>
-        <p>Laravel のキャッシュ再構築で、いきなり <code>route:cache</code> を叩くと失敗します。</p>
+        <p>Laravel のキャッシュ再構築で、最初に <code>route:cache</code> を実行すると失敗します。</p>
         <pre><code><span class="bad">Argument #1 must be of type RouteCollection, CompiledRouteCollection given</span></code></pre>
-        <p>すでにキャッシュ済みの状態から再キャッシュできない、という制約です。<strong><code>clear</code> を全部先に流してから <code>cache</code> を流す</strong>のが正解でした。</p>
+        <p>すでにキャッシュ済みの状態から再キャッシュできない、という制約です。<strong><code>clear</code> をすべて先に実行してから <code>cache</code> を実行する</strong>のが正しい順序でした。</p>
         <pre><code>sudo -u www-data php artisan route:clear
 sudo -u www-data php artisan config:clear
 sudo -u www-data php artisan view:clear
@@ -523,23 +523,23 @@ sudo -u www-data php artisan config:cache
 sudo -u www-data php artisan route:cache
 sudo -u www-data php artisan view:cache
 sudo systemctl reload php8.4-fpm</code></pre>
-        <p>また、これを <code>&amp;&amp;</code> で1行に繋いでいると、<strong>途中で失敗した時点で最後の reload まで実行されません</strong>。「エラーは見えたけど、まあ再実行すればいいか」で流すと、古いコードが動き続けます。落とし穴1と組み合わさると原因追及が一気に難しくなります。</p>
+        <p>また、これを <code>&amp;&amp;</code> で1行に繋いでいると、<strong>途中で失敗した時点で最後の reload まで実行されません</strong>。エラーが出ても「再実行すればよい」と見過ごすと、古いコードが動き続けます。落とし穴1と組み合わさると原因追及が一気に難しくなります。</p>
 
-        <h3>4. artisan を叩くユーザーを間違える</h3>
+        <h3>4. artisan を実行するユーザーを間違える</h3>
         <p>同じ <code>php artisan</code> でも、<strong>コマンドによって実行すべきユーザーが違います</strong>。</p>
         <ul>
           <li><code>key:generate</code> は <strong><code>ubuntu</code> で実行</strong>。<code>.env</code> に書き込むため。<code>www-data</code> だと書けず、<code>APP_KEY</code> が空のまま500になります</li>
-          <li>キャッシュ系（<code>config:cache</code> など）は <strong><code>sudo -u www-data</code> で実行</strong>。<code>storage/logs</code> が www-data 所有なので、ubuntu で叩くと <code>Permission denied</code> になります</li>
+          <li>キャッシュ系（<code>config:cache</code> など）は <strong><code>sudo -u www-data</code> で実行</strong>。<code>storage/logs</code> が www-data 所有なので、ubuntu で実行すると <code>Permission denied</code> になります</li>
         </ul>
-        <p>「artisan は全部 sudo で」でも「全部 ubuntu で」でも駄目で、コマンドごとに使い分ける必要がありました。これは手順書に書いておかないと、次に触る人が確実に踏みます。</p>
+        <p>「artisan は全部 sudo で」でも「全部 ubuntu で」でもうまくいかず、コマンドごとに使い分ける必要がありました。これは手順書に書いておかないと、次に作業する人が同じ問題に直面します。</p>
 
         <h2 id="handover"><span class="n">08</span>課金は誰が持つか — アカウントをまたぐ移管</h2>
 
         <p>最後に、技術というより体制の話です。この案件では<strong>開発中は自社のAWSアカウント、本番はクライアントのAWSアカウント</strong>という体制をとりました。</p>
 
-        <p>理由は単純で、<strong>AWSの課金と責任はサービスのオーナーが持つべきだから</strong>です。開発者のアカウントに本番環境を置いたままにすると、請求書は開発者に届き続けます。障害が起きたときの責任範囲も曖昧になる。何より、あとで移そうとしたときのほうが大変です。</p>
+        <p>理由は単純で、<strong>AWSの課金と責任はサービスのオーナーが持つべきだから</strong>です。開発者のアカウントに本番環境を置いたままにすると、請求書は開発者に届き続けます。障害が起きたときの責任範囲も曖昧になります。何より、あとで移そうとしたときのほうが大変です。</p>
 
-        <p>そのため、本番公開の段階で<strong>クライアントのアカウント側に全部作り直しました</strong>。S3バケット、CloudFrontディストリビューション、Lightsailインスタンス、SESの設定。アプリ側は <code>.env</code> の値を差し替えるだけで動くようにしてあります。</p>
+        <p>そのため、本番公開の段階で<strong>クライアントのアカウント側にすべて作り直しました</strong>。対象は、S3バケット、CloudFrontディストリビューション、Lightsailインスタンス、SESの設定です。アプリ側は <code>.env</code> の値を差し替えるだけで動くようにしてあります。</p>
 
         <p>移管を安全に進めるため、2つのものを用意しました。</p>
 
@@ -548,20 +548,20 @@ sudo systemctl reload php8.4-fpm</code></pre>
           <li><strong>構築コマンド。</strong>CloudFront作成・CORS設定・Lightsail作成・SES状態確認を artisan コマンドにしてあります。手順書の中で「ここはこのコマンド」と書けるので、コンソールでの手作業を減らせます</li>
         </ul>
 
-        <p>また、手順書には<strong>「公式で裏が取れていない項目」を明記した節</strong>を作りました。署名URLの鍵をアプリがどの設定キーで読むか、certbot の正確な手順、IAMポリシーの過不足など。<strong>分かっていないことを分かっていないと書いておく</strong>ほうが、あとから読む人にとっては安全です。</p>
+        <p>また、手順書には<strong>「公式ドキュメントで確認できていない項目」を明記した節</strong>を作りました。署名URLの鍵をアプリがどの設定キーで読むか、certbot の正確な手順、IAMポリシーの過不足などです。<strong>分かっていないことを分かっていないと書いておく</strong>ほうが、あとから読む人にとっては安全です。</p>
 
         <div class="note">
           <p class="note__label">公開前に必ず外すもの</p>
-          <p>検証中はサイト全体に Basic認証をかけ、<code>X-Robots-Tag: noindex</code> を付けていました。公開前にこれを外すのを忘れると、<strong>決済のWebhookが401で弾かれ</strong>、かつ検索エンジンにも載りません。手順書の公開前チェックリストに入れておくべき項目です。</p>
+          <p>検証中はサイト全体に Basic認証をかけ、<code>X-Robots-Tag: noindex</code> を付けていました。公開前にこれを外すのを忘れると、<strong>決済のWebhookが401で拒否され</strong>、かつ検索エンジンにも載りません。手順書の公開前チェックリストに入れておくべき項目です。</p>
         </div>
 
         <h2 id="closing"><span class="n">09</span>小さく作って、境界だけ厳密に</h2>
 
-        <p>この構成を振り返って思うのは、<strong>お金をかけるべきところと、かけなくていいところがはっきり分かれていた</strong>ということです。</p>
+        <p>この構成を振り返って思うのは、<strong>費用をかけるべきところと、かけなくてよいところがはっきり分かれていた</strong>ということです。</p>
 
         <p>サーバーは月12ドルの1台で足ります。冗長化もオートスケールもしていません。一方で、<strong>「買った人だけが動画を取得できる」という境界の設計には手を抜きませんでした</strong>。バケットは非公開のまま、配信はCloudFront経由、動画は期限付きの署名URL、権限は最小限のIAM。ここだけは削れません。</p>
 
-        <p>逆の作り方——立派な分散構成を組んだうえで、バケットを公開してURLを知っている人だけに頼る——のほうが、費用も高く、危険です。<strong>構成の規模と、守るべき境界の厳密さは、別々に決めていい</strong>。それがいちばんの収穫でした。</p>
+        <p>逆の作り方——立派な分散構成を組んだうえで、バケットを公開してURLを知っている人だけに頼る——のほうが、費用も高く、危険です。<strong>構成の規模と、守るべき境界の厳密さは、別々に決めてよい</strong>。それがいちばんの収穫でした。</p>
 
       </div>
 
