@@ -13,6 +13,10 @@
 	@indexhtml path_regexp idx ^(.*/)index\.html$
 	redir @indexhtml {re.idx.1} 301
 
+	# 旧URL（リニューアル前のLP実績ページ）→ 実績一覧へ
+	redir /works/lp /works/ 301
+	redir /works/lp/ /works/ 301
+
 	file_server
 	encode zstd gzip
 
