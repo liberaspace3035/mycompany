@@ -255,6 +255,11 @@
   .work-title .wt-sub{ display:block; margin-top:10px; font-size:clamp(14px,1.4vw,18px); font-weight:500; font-style:italic; color:var(--muted); letter-spacing:0; line-height:1.4; white-space:nowrap; }
   @media(max-width:760px){ .work-title .wt-sub{ white-space:normal; } }
   .work-desc{ font-size:15px; line-height:1.8; color:var(--muted); max-width:440px; text-wrap:pretty; line-break:strict; }
+  .svc-reads{ margin-top:clamp(36px,5vh,56px); padding-top:26px; border-top:1px solid var(--hair, rgba(26,27,31,0.12)); }
+  .svc-reads__label{ font-size:11px; letter-spacing:0.22em; color:var(--muted); margin-bottom:14px; }
+  .svc-reads ul{ list-style:none; margin:0; padding:0; }
+  .svc-reads li{ margin:10px 0; font-size:14px; line-height:1.8; }
+  .svc-reads a{ color:inherit; text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
   .works-all{ margin-top:clamp(28px,4vh,44px); }
   .works-all__link{ display:inline-flex; align-items:center; gap:12px; font-size:12px; letter-spacing:0.2em;
     text-transform:uppercase; color:var(--ink); font-weight:600; text-decoration:none; }
@@ -582,6 +587,15 @@
 
       <div class="works-all" data-reveal>
         <a class="works-all__link" href="service/">料金・ご依頼の流れ・よくあるご質問 <span class="arrow"></span></a>
+      </div>
+
+      <div class="svc-reads" data-reveal>
+        <p class="svc-reads__label">JOURNAL — ご依頼の前に読んでいただきたい記事</p>
+        <ul>
+          <li><a href="blog/seo-checklist/">サイトリニューアルのSEO対策チェックリスト — 検索順位を落とさない手順</a></li>
+          <li><a href="blog/renewal-cost/">ホームページリニューアルの費用はいくら？ — 規模別の目安と、金額が変わる条件</a></li>
+          <li><a href="blog/seo-cost/">SEO対策の費用はいくら？ — 月額の相場と、契約前に確認したい7つのこと</a></li>
+        </ul>
       </div>
     </section>
 
