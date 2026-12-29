@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTSWV17KNB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TTSWV17KNB');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3Dアニメーションのデータ変換をAIで自動化した事例｜LiberaSpace</title>
+<meta name="description" content="キャラクターの3Dアニメーションを、レーザー演出用のデータに変換する作業をAIで自動化した事例です。1コマずつの線の抽出、数値による品質確認、人が判断する範囲を紹介します。">
+<link rel="canonical" href="https://www.liberaspace.net/service/ai-support/3d-case/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="3Dアニメーションのデータ変換をAIで自動化した事例｜LiberaSpace">
+<meta property="og:description" content="キャラクターの3Dアニメーションを、レーザー演出用のデータに変換する作業をAIで自動化した事例です。1コマずつの線の抽出、数値による品質確認、人が判断する範囲を紹介します。">
+<meta property="og:url" content="https://www.liberaspace.net/service/ai-support/3d-case/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1B1F;
+    --muted:rgba(26,27,31,0.54);
+    --faint:rgba(26,27,31,0.34);
+    --hair:rgba(26,27,31,0.12);
+    --paper:#fbfaf8;
+    --panel:#f3f0ea;
+    --gut:clamp(24px,6vw,120px);
+    --wordmark-font:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html,body{ overflow-x:hidden; max-width:100%; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(120% 80% at 6% 96%, rgba(255,243,228,0.5), rgba(255,243,228,0) 44%),
+      radial-gradient(120% 80% at 94% 4%, rgba(255,241,226,0.46), rgba(255,241,226,0) 44%),
+      radial-gradient(150% 130% at 50% 40%, #fdfcfa 0%, #f7f5f1 72%, #f1eee8 100%);
+    background-attachment:fixed;
+  }
+
+  /* ---- ambient background fx (CSS only) ---- */
+  #bgfx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .ribbon{ position:absolute; border-radius:50%; }
+  .ribbon--body{
+    width:172vmax; height:52vmax; left:-26vmax; top:24%; transform:rotate(-30deg);
+    background:radial-gradient(ellipse 48% 52% at 50% 50%,
+      rgba(176,175,179,0.42), rgba(176,175,179,0.22) 48%, rgba(176,175,179,0.08) 70%, rgba(176,175,179,0) 82%);
+    filter:blur(62px);
+  }
+  .ribbon--core{
+    width:150vmax; height:34vmax; left:-16vmax; top:30%; transform:rotate(-31deg);
+    background:radial-gradient(ellipse 44% 50% at 50% 50%,
+      rgba(255,255,255,0.72), rgba(238,237,234,0.38) 40%, rgba(210,210,212,0.12) 66%, rgba(210,210,212,0) 80%);
+    filter:blur(44px);
+  }
+  .dotgrid{ position:absolute; top:-28px; left:-28px; width:46vw; height:40vw; max-width:640px; max-height:540px;
+    background-image:radial-gradient(rgba(26,27,31,0.14) 1px, transparent 1.7px);
+    background-size:17px 17px;
+    -webkit-mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%);
+    mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%); }
+  .grain{ position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:170px 170px; opacity:0.38; mix-blend-mode:overlay; }
+
+  .page{ position:relative; z-index:1; }
+
+  /* ---------- header ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px var(--gut);
+    transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+  }
+  .nav.scrolled{
+    background:rgba(251,250,248,0.72);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--hair);
+  }
+  .nav__brand{
+    font-family:var(--wordmark-font); font-weight:700; font-size:20px;
+    letter-spacing:-0.01em; color:var(--ink); text-decoration:none;
+  }
+  .nav__links{ display:flex; gap:clamp(16px,2.4vw,38px); align-items:center; }
+  .nav__links a{
+    font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; font-weight:600; transition:color .25s ease;
+  }
+  .nav__links a:hover{ color:var(--ink); }
+
+  /* ---------- intro ---------- */
+  .intro{ position:relative; padding:clamp(132px,20vh,220px) var(--gut) clamp(48px,8vh,96px); max-width:1100px; margin:0 auto; }
+  .intro__eyebrow{ font-size:11px; letter-spacing:0.34em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:24px; }
+  .intro__title{ font-family:var(--wordmark-font); font-weight:700; font-size:clamp(40px,8vw,108px); line-height:0.98; letter-spacing:-0.02em; }
+  .intro__title em{ font-style:italic; font-weight:500; color:var(--muted); }
+  .intro__lead{ margin-top:clamp(28px,4vh,44px); font-size:clamp(15px,1.5vw,19px); line-height:1.85; color:var(--muted); max-width:560px; text-wrap:pretty; }
+
+  /* ---------- section scaffolding ---------- */
+  section.block{ position:relative; padding:clamp(56px,9vh,120px) var(--gut); max-width:1100px; margin:0 auto; }
+  .block + .block{ border-top:1px solid var(--hair); }
+  .head{ display:flex; align-items:baseline; gap:18px; margin-bottom:clamp(32px,5vh,60px); flex-wrap:wrap; }
+  .head__num{ font-size:12px; letter-spacing:0.12em; color:var(--faint); font-variant-numeric:tabular-nums; font-weight:600; }
+  .head__en{ font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:clamp(28px,4.4vw,56px); letter-spacing:-0.01em; line-height:1; }
+  .head__jp{ font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:var(--muted); font-weight:600; }
+  .head__line{ flex:1; height:1px; background:var(--hair); min-width:40px; align-self:center; }
+
+  /* reveal */
+  [data-reveal]{ opacity:0; transform:translateY(20px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in{ opacity:1; transform:none; }
+
+
+  .nav__links a.is-current{ color:var(--ink); }
+
+  /* ---------- body text ---------- */
+  .p{ font-size:15px; line-height:1.95; color:var(--muted); max-width:640px; text-wrap:pretty; line-break:strict; }
+  .p + .p{ margin-top:18px; }
+  .p strong{ color:var(--ink); font-weight:600; }
+  .note{ margin-top:22px; font-size:12.5px; line-height:1.85; color:var(--faint); max-width:760px; list-style:none; line-break:strict; }
+  .note li{ padding-left:1.2em; text-indent:-1.2em; }
+  .note li::before{ content:"※ "; }
+  .sub-head{ margin-top:clamp(40px,6vh,64px); margin-bottom:16px; font-size:12px; letter-spacing:0.2em; color:var(--faint); font-weight:600; }
+
+  /* ---------- in-page index ---------- */
+  .toc{ display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(28px,4vh,40px); }
+  .toc a{ font-size:12.5px; letter-spacing:0.06em; color:var(--muted); border:1px solid var(--hair); padding:9px 15px; text-decoration:none; transition:border-color .25s ease, color .25s ease; }
+  .toc a:hover{ border-color:var(--ink); color:var(--ink); }
+
+  /* ---------- numbered points ---------- */
+  .points{ display:grid; grid-template-columns:repeat(2,1fr); gap:0 clamp(28px,4vw,64px); }
+  .points--3{ grid-template-columns:repeat(3,1fr); }
+  .point{ padding:clamp(22px,3vh,32px) 0; border-top:1px solid var(--hair); }
+  .point__no{ font-size:12px; color:var(--faint); font-variant-numeric:tabular-nums; font-weight:600; letter-spacing:0.12em; }
+  .point__title{ margin-top:10px; font-size:17px; font-weight:600; line-height:1.6; line-break:strict; }
+  .point__desc{ margin-top:8px; font-size:14px; line-height:1.85; color:var(--muted); text-wrap:pretty; line-break:strict; }
+  @media(max-width:860px){ .points--3{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:680px){ .points, .points--3{ grid-template-columns:1fr; } }
+
+  /* ---------- tables ---------- */
+  .table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  .table{ width:100%; border-collapse:collapse; font-size:14px; line-height:1.75; min-width:680px; }
+  .table th, .table td{ text-align:left; vertical-align:top; padding:18px 16px 18px 0; border-top:1px solid var(--hair); }
+  .table tbody tr:last-child th, .table tbody tr:last-child td{ border-bottom:1px solid var(--hair); }
+  .table thead th{ white-space:nowrap; font-size:11px; letter-spacing:0.14em; color:var(--faint); font-weight:600; border-top:none; padding-top:0; padding-bottom:12px; }
+  .table tbody th{ font-weight:600; white-space:nowrap; color:var(--ink); }
+  .table td{ color:var(--muted); line-break:strict; }
+  .amt{ font-family:var(--wordmark-font); font-size:20px; font-weight:600; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .amt small{ font-family:var(--sans); font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0.02em; margin-left:2px; }
+  .table .sub{ display:block; font-size:12px; color:var(--faint); margin-top:2px; }
+
+  /* ---------- payment types ---------- */
+  .types{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2vw,24px); margin-bottom:clamp(36px,5vh,56px); }
+  .type{ border:1px solid var(--hair); padding:22px 22px 24px; background:rgba(255,255,255,0.35); }
+  .type__key{ font-family:var(--wordmark-font); font-style:italic; font-size:15px; color:var(--faint); }
+  .type__name{ margin-top:6px; font-size:16px; font-weight:600; }
+  .type__for{ margin-top:8px; font-size:13.5px; line-height:1.8; color:var(--muted); line-break:strict; }
+  @media(max-width:760px){ .types{ grid-template-columns:1fr; } }
+
+  .kpi-cap{ font-size:13px; font-weight:600; color:var(--ink); margin-bottom:18px; line-height:1.7; }
+  .kpi-cap span{ font-weight:400; color:var(--faint); margin-left:.6em; }
+  .kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:0 clamp(20px,3vw,40px); margin-bottom:clamp(36px,5vh,56px); }
+  .kpi{ padding:clamp(20px,3vh,28px) 0 4px; border-top:1px solid var(--ink); }
+  .kpi__label{ font-size:13px; font-weight:600; line-height:1.6; color:var(--muted); }
+  .kpi__num{ display:block; margin-top:10px; font-family:var(--wordmark-font); font-weight:600; font-size:clamp(40px,5vw,64px); line-height:1; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; color:var(--ink); }
+  .kpi__num small{ font-family:var(--sans); font-size:0.32em; font-weight:700; margin-left:4px; }
+  .kpi__num .pre{ font-family:var(--sans); font-size:0.3em; font-weight:700; margin-right:4px; vertical-align:0.4em; }
+  .kpi__from{ margin-top:10px; font-size:12.5px; color:var(--faint); font-variant-numeric:tabular-nums; }
+  .kpi-note{ font-size:12px; line-height:1.8; color:var(--faint); margin:0 0 clamp(28px,4vh,44px); max-width:820px; }
+  @media(max-width:680px){ .kpis{ grid-template-columns:1fr; } .kpi{ padding-bottom:26px; } .kpi__label{ min-height:0; } .kpi-cap span{ display:block; margin-left:0; font-size:12px; } }
+  .crumb{ font-size:12px; color:var(--muted); margin-bottom:28px; line-height:1.8; }
+  .crumb a{ color:var(--muted); }
+  .case-h1{ font-size:clamp(26px,3.9vw,46px); font-weight:700; line-height:1.45; letter-spacing:0.01em; max-width:900px; }
+  .table--case{ min-width:0; }
+  .table--case tbody th{ white-space:normal; padding-right:20px; }
+  .table--case td{ font-variant-numeric:tabular-nums; }
+  @media(max-width:680px){
+    .table--case thead{ display:none; }
+    .table--case tr{ display:block; border-top:1px solid var(--hair); padding:16px 0; }
+    .table--case th, .table--case td, .table--case tbody tr:last-child th, .table--case tbody tr:last-child td{ display:block; border:0; padding:2px 0; }
+    .table--case td[data-l]::before{ content:attr(data-l) "："; color:var(--faint); font-size:12.5px; }
+  }
+  /* ---------- steps ---------- */
+  .steps{ list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:0 clamp(24px,3vw,48px); }
+  .step{ padding:clamp(22px,3vh,30px) 0; border-top:1px solid var(--hair); }
+  .step__when{ font-size:11px; letter-spacing:0.18em; color:var(--faint); font-weight:600; }
+  .step__title{ margin-top:10px; font-size:17px; font-weight:600; line-height:1.6; }
+  .step__desc{ margin-top:8px; font-size:14px; line-height:1.85; color:var(--muted); line-break:strict; }
+  .step__get{ margin-top:12px; font-size:12.5px; line-height:1.8; color:var(--faint); }
+  @media(max-width:860px){ .steps{ grid-template-columns:1fr 1fr; } }
+  @media(max-width:680px){ .steps{ grid-template-columns:1fr; } }
+
+  /* ---------- faq ---------- */
+  .faq details{ border-top:1px solid var(--hair); }
+  .faq details:last-child{ border-bottom:1px solid var(--hair); }
+  .faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:24px; padding:22px 0; font-size:15.5px; font-weight:600; line-height:1.6; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; font-family:var(--wordmark-font); font-size:24px; font-weight:400; color:var(--faint); line-height:1; transition:transform .3s ease; flex:none; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq .a{ padding:0 0 24px; font-size:14.5px; line-height:1.95; color:var(--muted); max-width:700px; line-break:strict; }
+
+  /* ---------- info list ---------- */
+  .info{ display:grid; grid-template-columns:200px 1fr; max-width:860px; }
+  .info dt, .info dd{ padding:18px 0; border-top:1px solid var(--hair); font-size:14.5px; line-height:1.8; }
+  .info dt{ color:var(--faint); font-size:12px; letter-spacing:0.14em; font-weight:600; padding-top:20px; }
+  .info dd{ color:var(--ink); line-break:strict; }
+  .info dd a{ color:var(--ink); }
+  .info dt:nth-last-of-type(1), .info dd:last-of-type{ border-bottom:1px solid var(--hair); }
+  @media(max-width:560px){ .info{ grid-template-columns:1fr; } .info dd{ border-top:none; padding-top:0; } .info dt:nth-last-of-type(1){ border-bottom:none; } }
+
+  /* ---------- link with arrow ---------- */
+  .more{ display:inline-flex; align-items:center; gap:12px; margin-top:28px; font-size:12px; letter-spacing:0.2em; color:var(--ink); font-weight:600; text-decoration:none; }
+  .more .arrow{ width:30px; height:1px; background:var(--ink); transition:width .3s ease; }
+  .more:hover .arrow{ width:48px; }
+
+  /* ---------- call to action ---------- */
+  .cta__big{ font-family:var(--wordmark-font); font-weight:700; font-size:clamp(36px,6vw,84px); line-height:1; letter-spacing:-0.02em; }
+  .cta__big em{ font-style:italic; font-weight:500; color:var(--muted); }
+  .cta__text{ margin-top:clamp(24px,4vh,36px); }
+  .cta__row{ display:flex; flex-wrap:wrap; gap:16px 32px; align-items:center; margin-top:32px; }
+  .btn{ display:inline-flex; align-items:center; gap:14px; border:1px solid var(--ink); padding:16px 26px; font-size:13.5px; letter-spacing:0.08em; font-weight:600; color:var(--paper); background:var(--ink); text-decoration:none; transition:background .25s ease, color .25s ease; }
+  .btn:hover{ background:transparent; color:var(--ink); }
+  .btn--ghost{ background:transparent; color:var(--ink); }
+  .btn--ghost:hover{ background:var(--ink); color:var(--paper); }
+  .cta__mail{ font-size:13px; color:var(--muted); }
+  .cta__mail a{ color:var(--ink); }
+
+  /* ---------- profile ---------- */
+  .profile{ display:grid; grid-template-columns:auto 1fr; gap:clamp(28px,5vw,72px); align-items:start; }
+  .profile__mark{ width:clamp(132px,17vw,220px); aspect-ratio:4/5; background:var(--panel); border:1px solid var(--hair);
+    display:flex; align-items:flex-end; padding:16px 18px; font-family:var(--wordmark-font); font-weight:700; font-size:clamp(44px,6vw,76px); line-height:.9; letter-spacing:-0.02em; color:var(--ink); }
+  .profile__role{ font-size:11px; letter-spacing:0.24em; color:var(--faint); font-weight:600; }
+  .profile__name{ margin:10px 0 26px; font-size:clamp(26px,3vw,38px); font-weight:600; letter-spacing:0.04em; }
+  .profile__roman{ display:block; margin-top:6px; font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:clamp(15px,1.5vw,19px); color:var(--muted); letter-spacing:0; }
+  .p a{ color:var(--ink); }
+  @media(max-width:680px){ .profile{ grid-template-columns:1fr; } .profile__mark{ width:120px; } }
+
+  /* ---------- plain list ---------- */
+  .list{ list-style:none; max-width:720px; }
+  .list li{ position:relative; padding:6px 0 6px 1.4em; font-size:14.5px; line-height:1.85; color:var(--muted); line-break:strict; }
+  .list li::before{ content:""; position:absolute; left:0; top:1.05em; width:.6em; height:1px; background:var(--ink); }
+
+  /* ---------- 和文の改行 ----------
+     文節（語句）の途中では折り返さず、最終行が極端に短くならないよう整える。
+     見出しは行の長さを揃える。 */
+  p, li, dd, dt, td, th, summary, figcaption, blockquote, h1, h2, h3, h4{
+    line-break:strict; word-break:auto-phrase; overflow-wrap:break-word; text-wrap:pretty; }
+  h1, h2, h3{ text-wrap:balance; }
+  pre, pre *, code{ word-break:normal; text-wrap:nowrap; }
+
+  footer{ padding:36px var(--gut); border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+  footer a{ color:var(--muted); text-decoration:none; transition:color .25s ease; }
+  footer a:hover{ color:var(--ink); }
+
+  /* ---------- スマートフォンのメニュー（ハンバーガー） ---------- */
+  .nav__toggle{ display:none; position:relative; z-index:2; width:44px; height:44px; margin-right:-10px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .nav__toggle span{ position:absolute; left:11px; right:11px; height:1.5px; background:var(--ink); transition:transform .3s ease, top .3s ease; }
+  .nav__toggle span:nth-child(1){ top:18px; }
+  .nav__toggle span:nth-child(2){ top:25px; }
+  .nav.open .nav__toggle span:nth-child(1){ top:21.5px; transform:rotate(45deg); }
+  .nav.open .nav__toggle span:nth-child(2){ top:21.5px; transform:rotate(-45deg); }
+  @media(max-width:680px){
+    .nav__toggle{ display:block; }
+    .nav__brand{ position:relative; z-index:2; }
+    .nav.open{ background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none; }
+    .nav .nav__links{ position:fixed; inset:0; z-index:1; flex-direction:column; align-items:flex-start; justify-content:center; gap:6px;
+      padding:96px var(--gut) 48px; background:var(--paper); overflow-y:auto;
+      opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
+    .nav.open .nav__links{ opacity:1; visibility:visible; transition:opacity .3s ease; }
+    .nav .nav__links a, .nav .nav__links a.nav__cta{ display:block !important; padding:14px 0 !important; border:0; border-radius:0; background:none;
+      font-family:var(--wordmark-font); font-size:30px; font-weight:500; letter-spacing:0.01em; text-transform:none; color:var(--ink) !important; }
+    .nav .nav__links a.nav__cta:hover{ background:none; }
+  }
+  h2.head__jp{ line-height:1.6; }
+</style>
+
+<script type="application/ld+json" data-ld="site">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://www.liberaspace.net/service/ai-support/3d-case/#article",
+      "headline": "3Dアニメーションのデータ変換をAIで自動化した事例",
+      "description": "キャラクターの3Dアニメーションを、レーザー演出用のデータに変換する作業をAIで自動化した事例です。1コマずつの線の抽出、数値による品質確認、人が判断する範囲を紹介します。",
+      "url": "https://www.liberaspace.net/service/ai-support/3d-case/",
+      "mainEntityOfPage": "https://www.liberaspace.net/service/ai-support/3d-case/",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Person",
+        "name": "加藤 真生",
+        "url": "https://www.liberaspace.net/about/"
+      },
+      "publisher": {
+        "@id": "https://www.liberaspace.net/#organization"
+      },
+      "about": {
+        "@id": "https://www.liberaspace.net/service/ai-support/#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.liberaspace.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "サービス",
+          "item": "https://www.liberaspace.net/service/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI導入サポート",
+          "item": "https://www.liberaspace.net/service/ai-support/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "3Dアニメーションのデータ変換をAIで自動化した事例",
+          "item": "https://www.liberaspace.net/service/ai-support/3d-case/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+  <div id="bgfx" aria-hidden="true">
+    <div class="ribbon ribbon--body"></div>
+    <div class="ribbon ribbon--core"></div>
+    <div class="dotgrid"></div>
+    <div class="grain"></div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="../../../" class="nav__brand">LiberaSpace</a>
+    <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    <div class="nav__links" id="navLinks">
+      <a href="../../../works/">Works</a>
+      <a href="../../../service/" class="is-current">Service</a>
+      <a href="../../../blog/">Journal</a>
+      <a href="../../../about/">About</a>
+      <a href="../../../contact/">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <header class="intro" style="padding-bottom:clamp(32px,5vh,56px)">
+      <p class="crumb"><a href="../../../service/">サービス</a> ／ <a href="../">AI導入サポート</a> ／ 事例</p>
+      <h1 class="case-h1">3Dアニメーションのデータ変換を<br>AIで自動化した事例</h1>
+      <p class="intro__lead" style="max-width:680px">イベント演出のご支援で、キャラクターの3Dアニメーションを、レーザーで描く演出用のデータに変換しています。1つの作品でご了承いただいた品質を基準に、ほかの3Dモデルにも同じ手順を使えるようにしました。</p>
+    </header>
+
+    <section class="block" id="result">
+      <div class="head" data-reveal>
+        <span class="head__num">01</span>
+        <span class="head__en">Results</span>
+        <h2 class="head__jp">結果</h2>
+        <span class="head__line"></span>
+      </div>
+      <div class="kpis" data-reveal>
+        <div class="kpi"><p class="kpi__label">1作品のコマ数</p><span class="kpi__num">144<small>コマ</small></span><p class="kpi__from">1コマごとに線を抽出</p></div>
+        <div class="kpi"><p class="kpi__label">線の抽出にかかる時間</p><span class="kpi__num"><span class="pre">約</span>25<small>分</small></span><p class="kpi__from">自動処理の時間（1コマ約10秒）</p></div>
+        <div class="kpi"><p class="kpi__label">品質の確認項目</p><span class="kpi__num">4<small>項目</small></span><p class="kpi__from">3項目は数値、1項目は目視</p></div>
+      </div>
+      <p class="kpi-note" data-reveal>時間は、線の抽出のみの目安です。3Dモデルの制作、設定、仕上がりの確認にかかる時間は含みません。</p>
+      <p class="p" data-reveal>自動化した手順で同じ作品を変換し直したところ、コマごとの手作業なしで、点の数・ちらつき・色の変化の3項目が基準に収まりました。</p>
+    </section>
+
+    <section class="block" id="before">
+      <div class="head" data-reveal>
+        <span class="head__num">02</span>
+        <span class="head__en">Before</span>
+        <h2 class="head__jp">取り組む前の課題</h2>
+        <span class="head__line"></span>
+      </div>
+      <div class="points" data-reveal>
+        <div class="point">
+          <h3 class="point__title">1コマの修正が、全体に影響する</h3>
+          <p class="point__desc">レーザーは細い線で絵を描くため、コマごとに線の形が少し変わるだけで、ちらつきとして目立ちます。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">描ける量に上限がある</h3>
+          <p class="point__desc">1コマに使える光の点の数は限られます。細かく描くほど、ちらつきやすくなります。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">良し悪しの基準が、感覚に頼っていた</h3>
+          <p class="point__desc">「前より良くなったか」を目だけで判断すると、直したつもりで別の場所が悪くなることがありました。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">作品ごとに、一から調整が必要になる</h3>
+          <p class="point__desc">手作業で整えた内容は、次の3Dモデルにそのまま使えませんでした。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="flow">
+      <div class="head" data-reveal>
+        <span class="head__num">03</span>
+        <span class="head__en">Process</span>
+        <h2 class="head__jp">進め方</h2>
+        <span class="head__line"></span>
+      </div>
+      <ol class="steps" data-reveal>
+        <li class="step"><span class="step__when">STEP 1</span><h3 class="step__title">3Dデータを調べる</h3><p class="step__desc">部品と色の構成を読み取り、線にするもの、しないものの案を作ります。</p></li>
+        <li class="step"><span class="step__when">STEP 2</span><h3 class="step__title">数コマで試す</h3><p class="step__desc">動きの速い場面や、部品が重なる場面を選び、全体を処理する前に確認します。</p></li>
+        <li class="step"><span class="step__when">STEP 3</span><h3 class="step__title">全コマを変換する</h3><p class="step__desc">形の変わらない線はモデルの動きに合わせて動かし、輪郭だけをコマごとに計算します。</p></li>
+        <li class="step"><span class="step__when">STEP 4</span><h3 class="step__title">数値で確かめる</h3><p class="step__desc">点の数、ちらつき、色の変化を測り、基準を外れたコマを洗い出します。</p></li>
+        <li class="step"><span class="step__when">STEP 5</span><h3 class="step__title">前の版と見比べる</h3><p class="step__desc">ご了承いただいた版と並べ、見た目の細かさが落ちていないかを確認します。</p></li>
+        <li class="step"><span class="step__when">STEP 6</span><h3 class="step__title">手順として残す</h3><p class="step__desc">うまくいった方法と、うまくいかなかった方法の両方を記録し、次の作品に使います。</p></li>
+      </ol>
+    </section>
+
+    <section class="block" id="role">
+      <div class="head" data-reveal>
+        <span class="head__num">04</span>
+        <span class="head__en">Roles</span>
+        <h2 class="head__jp">AIと人の分担</h2>
+        <span class="head__line"></span>
+      </div>
+      <div class="points" data-reveal>
+        <div class="point">
+          <h3 class="point__title">AIが担当すること</h3>
+          <p class="point__desc">3Dデータの読み取り、変換の処理、数値の測定、問題のあるコマの洗い出しです。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">人が担当すること</h3>
+          <p class="point__desc">どの線を見せるかの判断、仕上がりの確認、お客様へのご提案と納品の判断です。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="check">
+      <div class="head" data-reveal>
+        <span class="head__num">05</span>
+        <span class="head__en">Quality</span>
+        <h2 class="head__jp">品質の確認項目</h2>
+        <span class="head__line"></span>
+      </div>
+      <div class="table-wrap" data-reveal>
+        <table class="table table--case">
+          <thead><tr><th>項目</th><th>確認すること</th></tr></thead>
+          <tbody>
+            <tr><th>点の数</th><td>1コマに使う光の点が、機材の描ける上限に収まっているか</td></tr>
+            <tr><th>ちらつき</th><td>前後のコマで、線が現れたり消えたりしていないか</td></tr>
+            <tr><th>色の変化</th><td>同じ場所の線の色が、コマごとに入れ替わっていないか</td></tr>
+            <tr><th>見た目</th><td>ご了承いただいた版と並べ、細かさが落ちていないか（人が目で確認）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="block" id="limit">
+      <div class="head" data-reveal>
+        <span class="head__num">06</span>
+        <span class="head__en">Limits</span>
+        <h2 class="head__jp">自動化だけでは足りないところ</h2>
+        <span class="head__line"></span>
+      </div>
+      <p class="p" data-reveal>文字の形や指先のような細かい部分は、自動の変換だけでは、手作業で整えた版ほどきれいに仕上がらないことがあります。その場合は人が3Dデータに印を付け、描きたい線を指定します。すべてをAIに任せるのではなく、時間のかかる繰り返しを任せ、人は見せ方に集中する形です。</p>
+    </section>
+
+    <section class="block" id="hint">
+      <div class="head" data-reveal>
+        <span class="head__num">07</span>
+        <span class="head__en">Takeaways</span>
+        <h2 class="head__jp">ほかの業務にも生かせること</h2>
+        <span class="head__line"></span>
+      </div>
+      <div class="points points--3" data-reveal>
+        <div class="point">
+          <h3 class="point__title">合格の基準を先に決める</h3>
+          <p class="point__desc">数値で確かめられる項目を用意すると、AIの出した結果を毎回同じ基準で確認できます。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">小さく試してから全体に広げる</h3>
+          <p class="point__desc">数件で確かめてから残りを処理すると、やり直しの手間を抑えられます。</p>
+        </div>
+        <div class="point">
+          <h3 class="point__title">失敗した方法も残す</h3>
+          <p class="point__desc">うまくいかなかった方法を記録しておくと、同じ失敗を繰り返しにくくなります。</p>
+        </div>
+      </div>
+      <p class="p" data-reveal style="margin-top:clamp(20px,3vh,32px)">画像やデータの一括変換、書類の形式をそろえる作業など、同じ手順を何度も繰り返す業務にも応用できる考え方です。文章の業務での活用は、<a href="../blog-case/">ブログ記事の書き直し事例</a>で紹介しています。</p>
+    </section>
+
+    <section class="block">
+      <h2 class="cta__big" data-reveal>90 minutes, <em>free.</em></h2>
+      <div data-reveal>
+        <p class="p cta__text">AIに任せられる業務があるかどうかを、初回の無料相談（オンライン・90分）で一緒に確認します。</p>
+        <div class="cta__row">
+          <a class="btn" href="../../../contact/?type=AI%E5%B0%8E%E5%85%A5%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88">無料相談を申し込む</a>
+          <a class="btn btn--ghost" href="../">AI導入サポートの内容と料金</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2025 LiberaSpace</span>
+      <div>
+        <a href="../../../">LiberaSpace Studio</a>
+      </div>
+      <span>HOKKAIDO / REMOTE</span>
+    </footer>
+
+  </div>
+
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    function onScroll(){ if(window.scrollY > 40) nav.classList.add("scrolled"); else nav.classList.remove("scrolled"); }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+    }else{
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
+    }
+  })();
+</script>
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    var btn = nav && nav.querySelector(".nav__toggle");
+    if(!btn) return;
+    function setOpen(open){
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    }
+    btn.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
+    nav.querySelectorAll(".nav__links a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && nav.classList.contains("open")){ setOpen(false); btn.focus(); } });
+    window.addEventListener("resize", function(){ if(window.innerWidth > 680 && nav.classList.contains("open")) setOpen(false); });
+  })();
+</script>
+</body>
+</html>
