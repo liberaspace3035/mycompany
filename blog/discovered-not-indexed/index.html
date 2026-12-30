@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTSWV17KNB"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TTSWV17KNB');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>「検出 - インデックス未登録」の原因と対処法 — 小規模サイトで実際に行った手順 | LiberaSpace</title>
+<meta name="description" content="Search Consoleの「検出 - インデックス未登録」は、Googleがページを見つけたものの、まだ読みに来ていない状態です。「クロール済み - インデックス未登録」との違い、考えられる原因、内部リンク・サイトマップ・登録リクエストなどの対処法を、当方のサイトと担当サイトで行った手順をもとに解説します。">
+<link rel="canonical" href="https://www.liberaspace.net/blog/discovered-not-indexed/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="「検出 - インデックス未登録」の原因と対処法 — 小規模サイトで実際に行った手順">
+<meta property="og:description" content="Search Consoleの「検出 - インデックス未登録」は、Googleがページを見つけたものの、まだ読みに来ていない状態です。「クロール済み - インデックス未登録」との違い、考えられる原因、内部リンク・サイトマップ・登録リクエストなどの対処法を、当方のサイトと担当サイトで行った手順をもとに解説します。">
+<meta property="og:site_name" content="LiberaSpace">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.liberaspace.net/blog/discovered-not-indexed/#article",
+      "headline": "「検出 - インデックス未登録」の原因と対処法 — 小規模サイトで実際に行った手順",
+      "description": "Search Consoleの「検出 - インデックス未登録」は、Googleがページを見つけたものの、まだ読みに来ていない状態です。「クロール済み - インデックス未登録」との違い、考えられる原因、内部リンク・サイトマップ・登録リクエストなどの対処法を、当方のサイトと担当サイトで行った手順をもとに解説します。",
+      "inLanguage": "ja",
+      "datePublished": "2026-12-30",
+      "dateModified": "2026-12-30",
+      "mainEntityOfPage": "https://www.liberaspace.net/blog/discovered-not-indexed/",
+      "author": {
+        "@type": "Person",
+        "name": "加藤 真生",
+        "jobTitle": "LiberaSpace 代表",
+        "url": "https://www.liberaspace.net/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "@id": "https://www.liberaspace.net/#organization",
+        "name": "LiberaSpace",
+        "url": "https://www.liberaspace.net/"
+      },
+      "keywords": "検出 - インデックス未登録, インデックスされない, インデックス登録 リクエスト, Search Console"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://www.liberaspace.net/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Journal",
+          "item": "https://www.liberaspace.net/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "「検出 - インデックス未登録」の原因と対処法",
+          "item": "https://www.liberaspace.net/blog/discovered-not-indexed/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.liberaspace.net/blog/discovered-not-indexed/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "「検出 - インデックス未登録」とは、どのような状態ですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Googleがページのアドレスを見つけたものの、まだクロール（ページの読み取り）をしていない状態です。サイトの負荷などを理由に、クロールの予定が組み直された場合によく見られます。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「検出 - インデックス未登録」は、放置しても問題ありませんか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "検索に必要のないページであれば、多くの場合、問題ありません。検索で見つけてほしいページがこの状態にとどまっている場合は、内部リンクやサイトマップを整え、URL検査から登録をリクエストします。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "「クロール済み - インデックス未登録」とは何が違いますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "「検出」はまだ読みに来ていない状態、「クロール済み」は読みに来たものの登録されなかった状態です。「クロール済み」の場合は、ページの内容や、ほかのページとの重複がないかを見直します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "インデックス登録のリクエストは、何回送ればよいですか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "同じページに何度も送る必要はありません。1日にリクエストできる件数には上限があるため、大切なページから順に送り、数日後にURL検査で状態を確認します。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "登録されるまで、どのくらいかかりますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "サイトやページによって異なり、決まった期間はありません。公開して間もないサイトでは時間がかかる傾向があるため、内部リンクとサイトマップを整えたうえで、URL検査で状態を確認しながら待ちます。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#1A1B1F;
+    --muted:rgba(26,27,31,0.54);
+    --faint:rgba(26,27,31,0.34);
+    --hair:rgba(26,27,31,0.12);
+    --paper:#fbfaf8;
+    --panel:#f3f0ea;
+    --gut:clamp(24px,6vw,120px);
+    --measure:800px;
+    --wordmark-font:"Playfair Display", Georgia, "Times New Roman", serif;
+    --sans:"Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+    --jp-serif:"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  html,body{ overflow-x:hidden; max-width:100%; }
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(120% 80% at 6% 96%, rgba(255,243,228,0.5), rgba(255,243,228,0) 44%),
+      radial-gradient(120% 80% at 94% 4%, rgba(255,241,226,0.46), rgba(255,241,226,0) 44%),
+      radial-gradient(150% 130% at 50% 40%, #fdfcfa 0%, #f7f5f1 72%, #f1eee8 100%);
+    background-attachment:fixed;
+  }
+  #bgfx{ position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .ribbon{ position:absolute; border-radius:50%; }
+  .ribbon--body{
+    width:172vmax; height:52vmax; left:-26vmax; top:24%; transform:rotate(-30deg);
+    background:radial-gradient(ellipse 48% 52% at 50% 50%,
+      rgba(176,175,179,0.42), rgba(176,175,179,0.22) 48%, rgba(176,175,179,0.08) 70%, rgba(176,175,179,0) 82%);
+    filter:blur(62px);
+  }
+  .ribbon--core{
+    width:150vmax; height:34vmax; left:-16vmax; top:30%; transform:rotate(-31deg);
+    background:radial-gradient(ellipse 44% 50% at 50% 50%,
+      rgba(255,255,255,0.72), rgba(238,237,234,0.38) 40%, rgba(210,210,212,0.12) 66%, rgba(210,210,212,0) 80%);
+    filter:blur(44px);
+  }
+  .dotgrid{ position:absolute; top:-28px; left:-28px; width:46vw; height:40vw; max-width:640px; max-height:540px;
+    background-image:radial-gradient(rgba(26,27,31,0.14) 1px, transparent 1.7px);
+    background-size:17px 17px;
+    -webkit-mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%);
+    mask-image:radial-gradient(125% 125% at 0% 0%, #000 6%, rgba(0,0,0,0.45) 34%, transparent 62%); }
+  .grain{ position:absolute; inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:170px 170px; opacity:0.38; mix-blend-mode:overlay; }
+
+  .page{ position:relative; z-index:1; }
+
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:20;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px var(--gut);
+    transition:background .4s ease, box-shadow .4s ease, backdrop-filter .4s ease;
+  }
+  .nav.scrolled{
+    background:rgba(251,250,248,0.72);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 1px 0 var(--hair);
+  }
+  .nav__brand{
+    font-family:var(--wordmark-font); font-weight:700; font-size:20px;
+    letter-spacing:-0.01em; color:var(--ink); text-decoration:none;
+  }
+  .nav__links{ display:flex; gap:clamp(16px,2.4vw,38px); align-items:center; }
+  .nav__links a{
+    font-size:11px; letter-spacing:0.24em; text-transform:uppercase;
+    color:var(--muted); text-decoration:none; font-weight:600; transition:color .25s ease;
+  }
+  .nav__links a:hover{ color:var(--ink); }
+
+  .art{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:clamp(124px,18vh,190px) var(--gut) 0; }
+  .art__back{
+    display:inline-flex; align-items:center; gap:10px; font-size:11px; letter-spacing:0.24em;
+    text-transform:uppercase; color:var(--muted); text-decoration:none; font-weight:600; margin-bottom:36px;
+  }
+  .art__back .arrow{ width:22px; height:1px; background:var(--muted); transition:width .3s ease; }
+  .art__back:hover{ color:var(--ink); }
+  .art__back:hover .arrow{ width:34px; background:var(--ink); }
+  .art__meta a{ color:inherit; }
+  .art__meta{ display:flex; flex-wrap:wrap; gap:14px 22px; font-size:11px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:26px; }
+  .art__title{
+    font-family:var(--jp-serif); font-weight:600;
+    font-size:clamp(27px,4.6vw,50px); line-height:1.42; letter-spacing:0.005em;
+    text-wrap:pretty;
+  }
+  .art__lead{
+    margin-top:clamp(26px,4vh,40px); font-size:clamp(15px,1.5vw,17px); line-height:2.0;
+    color:var(--muted); text-wrap:pretty;
+  }
+  .art__rule{ height:1px; background:var(--hair); margin:clamp(44px,7vh,72px) 0 0; }
+
+  .toc{ margin:clamp(38px,6vh,56px) 0 0; padding:26px 30px; border:1px solid var(--hair); background:rgba(255,255,255,0.42); }
+  .toc__label{ font-size:11px; letter-spacing:0.26em; text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:16px; }
+  .toc ol{ list-style:none; counter-reset:toc; }
+  .toc li{ counter-increment:toc; margin:9px 0; padding-left:30px; position:relative; }
+  .toc li::before{ content:counter(toc,decimal-leading-zero); position:absolute; left:0; top:1px;
+    font-size:11px; color:var(--faint); font-variant-numeric:tabular-nums; font-weight:600; }
+  .toc a{ color:var(--ink); text-decoration:none; font-size:14px; line-height:1.7; border-bottom:1px solid transparent; transition:border-color .25s ease; }
+  .toc a:hover{ border-bottom-color:var(--hair); }
+
+  .prose{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:0 var(--gut) clamp(60px,10vh,120px); }
+  .prose h2{
+    font-family:var(--jp-serif); font-weight:600; font-size:clamp(21px,2.8vw,29px);
+    line-height:1.55; letter-spacing:0.005em; margin:clamp(56px,8vh,86px) 0 22px; scroll-margin-top:90px;
+  }
+  .prose h2 .n{ display:block; font-family:var(--wordmark-font); font-style:italic; font-weight:500;
+    font-size:13px; letter-spacing:0.08em; color:var(--faint); margin-bottom:10px; }
+  .prose h3{ font-size:16px; font-weight:700; line-height:1.7; margin:clamp(32px,4.5vh,46px) 0 14px; letter-spacing:0.01em; }
+  .prose p{ font-size:15.5px; line-height:2.05; color:rgba(26,27,31,0.76); margin:18px 0; text-wrap:pretty; }
+  .prose strong{ color:var(--ink); font-weight:700; }
+  .prose a{ color:var(--ink); text-decoration:none; border-bottom:1px solid var(--hair); transition:border-color .25s ease; }
+  .prose a:hover{ border-bottom-color:var(--ink); }
+  .prose ol{ margin:18px 0; padding-left:1.4em; }
+  .prose ol li{ font-size:15.5px; line-height:2.0; color:rgba(26,27,31,0.76); margin:10px 0; padding-left:4px; }
+  .prose ul{ margin:18px 0; padding-left:0; list-style:none; }
+  .prose ul li{ position:relative; padding-left:22px; font-size:15.5px; line-height:2.0; color:rgba(26,27,31,0.76); margin:10px 0; text-wrap:pretty; }
+  .prose ul li::before{ content:""; position:absolute; left:2px; top:15px; width:7px; height:1px; background:var(--faint); }
+  .prose code{ font-family:var(--mono); font-size:0.88em; background:rgba(26,27,31,0.055); padding:2px 6px; border-radius:2px; }
+  .prose pre{
+    font-family:var(--mono); font-size:12.5px; line-height:1.85; margin:26px 0;
+    padding:22px 24px; background:#1A1B1F; color:#e9e7e2; border-radius:2px;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+  }
+  .prose pre code{ background:none; padding:0; font-size:inherit; }
+  .prose pre .c{ color:rgba(233,231,226,0.44); }
+  .prose pre .bad{ color:#e8a0a0; }
+  .prose pre .good{ color:#a8cf9a; }
+
+  .note{ margin:30px 0; padding:22px 26px; border-left:2px solid var(--ink); background:rgba(255,255,255,0.5); }
+  .note__label{ font-size:11px; letter-spacing:0.24em; text-transform:uppercase; color:var(--faint); font-weight:600; margin-bottom:10px; }
+  .note p{ margin:0; font-size:14.5px; line-height:1.95; }
+  .note p + p{ margin-top:12px; }
+
+  .roles{ margin:30px 0; border-top:1px solid var(--hair); }
+  .role{ display:grid; grid-template-columns:minmax(130px,180px) 1fr; gap:8px clamp(18px,3vw,40px);
+    padding:22px 0; border-bottom:1px solid var(--hair); align-items:start; }
+  .role__name{ font-family:var(--wordmark-font); font-style:italic; font-weight:500; font-size:20px; line-height:1.3; }
+  .role__tools{ display:block; font-family:var(--sans); font-style:normal; font-size:10.5px; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--faint); font-weight:600; margin-top:8px; }
+  .role__body{ font-size:14.5px; line-height:1.95; color:rgba(26,27,31,0.76); text-wrap:pretty; }
+  .role__body strong{ color:var(--ink); }
+  @media(max-width:600px){ .role{ grid-template-columns:1fr; gap:10px; } }
+
+  .cta{ max-width:calc(var(--measure) + var(--gut) * 2); margin:0 auto; padding:clamp(44px,7vh,72px) var(--gut) clamp(60px,10vh,110px); border-top:1px solid var(--hair); }
+  .cta__title{ font-family:var(--jp-serif); font-weight:600; font-size:clamp(19px,2.4vw,26px); line-height:1.6; }
+  .cta__body{ margin-top:16px; font-size:14.5px; line-height:2.0; color:var(--muted); text-wrap:pretty; }
+  .cta__links{ display:flex; flex-wrap:wrap; gap:14px 30px; margin-top:28px; }
+  .cta__link{ display:inline-flex; align-items:center; gap:11px; font-size:12px; letter-spacing:0.2em;
+    text-transform:uppercase; color:var(--ink); font-weight:600; text-decoration:none; }
+  .cta__link .arrow{ width:30px; height:1px; background:var(--ink); transition:width .3s ease; }
+  .cta__link:hover .arrow{ width:48px; }
+
+  footer{ padding:36px var(--gut); border-top:1px solid var(--hair);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;
+    font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--faint); font-weight:600; }
+  footer a{ color:var(--muted); text-decoration:none; transition:color .25s ease; }
+  footer a:hover{ color:var(--ink); }
+
+  @media(min-width:900px){
+    .prose p, .prose ul li{ font-size:16.5px; }
+    .prose h3{ font-size:17px; }
+  }
+
+  [data-reveal]{ opacity:0; transform:translateY(18px); transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].in{ opacity:1; transform:none; }
+  @media(prefers-reduced-motion:reduce){
+    [data-reveal]{ opacity:1; transform:none; transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- スマートフォンのメニュー（ハンバーガー） ---------- */
+  .nav__toggle{ display:none; position:relative; z-index:2; width:44px; height:44px; margin-right:-10px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .nav__toggle span{ position:absolute; left:11px; right:11px; height:1.5px; background:var(--ink); transition:transform .3s ease, top .3s ease; }
+  .nav__toggle span:nth-child(1){ top:18px; }
+  .nav__toggle span:nth-child(2){ top:25px; }
+  .nav.open .nav__toggle span:nth-child(1){ top:21.5px; transform:rotate(45deg); }
+  .nav.open .nav__toggle span:nth-child(2){ top:21.5px; transform:rotate(-45deg); }
+  @media(max-width:680px){
+    .nav__toggle{ display:block; }
+    .nav__brand{ position:relative; z-index:2; }
+    .nav.open{ background:var(--paper); backdrop-filter:none; -webkit-backdrop-filter:none; box-shadow:none; }
+    .nav .nav__links{ position:fixed; inset:0; z-index:1; flex-direction:column; align-items:flex-start; justify-content:center; gap:6px;
+      padding:96px var(--gut) 48px; background:var(--paper); overflow-y:auto;
+      opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
+    .nav.open .nav__links{ opacity:1; visibility:visible; transition:opacity .3s ease; }
+    .nav .nav__links a, .nav .nav__links a.nav__cta{ display:block !important; padding:14px 0 !important; border:0; border-radius:0; background:none;
+      font-family:var(--wordmark-font); font-size:30px; font-weight:500; letter-spacing:0.01em; text-transform:none; color:var(--ink) !important; }
+    .nav .nav__links a.nav__cta:hover{ background:none; }
+  }
+
+  /* ---------- 和文の改行 ----------
+     文節（語句）の途中では折り返さず、最終行が極端に短くならないよう整える。
+     見出しは行の長さを揃える。 */
+  p, li, dd, dt, td, th, summary, figcaption, blockquote, h1, h2, h3, h4{
+    line-break:strict; word-break:auto-phrase; overflow-wrap:break-word; text-wrap:pretty; }
+  h1, h2, h3{ text-wrap:balance; }
+  pre, pre *, code{ word-break:normal; text-wrap:nowrap; }
+
+  /* ---------- table / faq (seo-checklist) ---------- */
+  .tbl-wrap{ margin:26px 0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  @media (min-width:1100px){ .prose .tbl-wrap{ margin-left:-70px; margin-right:-70px; } }
+  .tbl{ width:100%; min-width:560px; border-collapse:collapse; font-size:14px; line-height:1.8; }
+  .tbl th, .tbl td{ text-align:left; vertical-align:top; padding:14px 14px 14px 0; border-top:1px solid var(--hair); color:rgba(26,27,31,0.76); }
+  .tbl thead th{ border-top:none; padding-top:0; font-size:11px; letter-spacing:0.14em; color:var(--faint); font-weight:600; white-space:nowrap; }
+  .tbl tbody th{ color:var(--ink); font-weight:600; white-space:nowrap; }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td{ border-bottom:1px solid var(--hair); }
+  @media(max-width:640px){
+    .tbl--stack{ min-width:0; }
+    .tbl--stack thead{ display:none; }
+    .tbl--stack tr, .tbl--stack tbody th, .tbl--stack td{ display:block; width:auto; }
+    .tbl--stack tbody th{ padding-bottom:4px; white-space:normal; }
+    .tbl.tbl--stack td{ border-top:none; border-bottom:none; padding:2px 0; }
+    .tbl--stack td::before{ content:attr(data-label)"："; color:var(--faint); font-size:12px; margin-right:4px; }
+    .tbl--stack tr td:last-child{ padding-bottom:14px; }
+  }
+  .tbl--qa tbody th{ white-space:normal; width:44%; }
+  @media(max-width:640px){
+    .tbl--qa{ min-width:0; }
+    .tbl--qa thead{ display:none; }
+    .tbl--qa tr, .tbl--qa tbody th, .tbl--qa td{ display:block; width:auto; }
+    .tbl--qa tbody th{ padding-bottom:4px; }
+    .tbl--qa td{ border-top:none; padding-top:0; }
+  }
+  .faq{ margin:22px 0; }
+  .faq details{ border-top:1px solid var(--hair); }
+  .faq details:last-child{ border-bottom:1px solid var(--hair); }
+  .faq summary{ list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:18px 0; font-size:15.5px; font-weight:600; line-height:1.7; color:var(--ink); }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; font-family:var(--wordmark-font); font-size:22px; font-weight:400; color:var(--faint); line-height:1; transition:transform .3s ease; flex:none; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq details p{ margin:0 0 20px; }
+</style>
+</head>
+<body>
+  <div id="bgfx" aria-hidden="true">
+    <div class="ribbon ribbon--body"></div>
+    <div class="ribbon ribbon--core"></div>
+    <div class="dotgrid"></div>
+    <div class="grain"></div>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="../../" class="nav__brand">LiberaSpace</a>
+    <button class="nav__toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+    <div class="nav__links" id="navLinks">
+      <a href="../../works/">Works</a>
+      <a href="../../service/">Service</a>
+      <a href="../">Journal</a>
+      <a href="../../contact/">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <article>
+      <header class="art">
+        <a href="../" class="art__back"><span class="arrow"></span> Journal</a>
+
+        <div class="art__meta">
+          <span>2026.12.30</span>
+          <span>SEO</span>
+          <span>執筆：<a href="../../about/">加藤 真生</a></span>
+        </div>
+
+        <h1 class="art__title">「検出 - インデックス未登録」<br>— 原因と対処法</h1>
+
+        <p class="art__lead">Search Consoleの「ページのインデックス登録」レポートで、「検出 - インデックス未登録」というページが多く表示されて心配になる方は少なくありません。この状態は、ページに問題があるというより、Googleがまだ読みに来ていない段階を示しています。先に結論を書きます。</p>
+
+        <div class="note">
+          <p class="note__label">結論</p>
+          <p>① 「検出 - インデックス未登録」は、Googleがページのアドレスを見つけたものの、まだクロール（ページの読み取り）をしていない状態です<br>② 公開して間もないサイトや、クロールの頻度が低いサイトでは珍しくありません。まず、そのページが検索に必要なページかを見分けます<br>③ 必要なページは、内部リンク・サイトマップ・URL検査からの登録リクエストで、Googleに読みに来てもらいやすくします</p>
+        </div>
+
+        <p class="art__lead">この記事では、「検出」と「クロール済み」の違い、考えられる原因、対処の手順と、当方のサイトと担当しているサイトで実際に行ったことを紹介します。</p>
+
+        <nav class="toc" aria-label="目次">
+          <p class="toc__label">Contents</p>
+          <ol>
+            <li><a href="#meaning">「検出 - インデックス未登録」とは</a></li>
+            <li><a href="#diff">「クロール済み - インデックス未登録」との違い</a></li>
+            <li><a href="#cause">考えられる原因</a></li>
+            <li><a href="#steps">対処の手順</a></li>
+            <li><a href="#ours">当方で行った対応の例</a></li>
+            <li><a href="#check">確認のチェックリスト</a></li>
+            <li><a href="#faq">よくある質問</a></li>
+          </ol>
+        </nav>
+
+        <div class="art__rule"></div>
+      </header>
+
+      <div class="prose">
+
+        <h2 id="meaning"><span class="n">01</span>「検出 - インデックス未登録」とは</h2>
+
+        <p>Googleが検索結果にページを表示するまでには、おおむね次の3つの段階があります。</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>段階</th><th>Googleがしていること</th><th>Search Consoleでの表示の例</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>1. 検出</th><td data-label="Googleがしていること">内部リンクやサイトマップから、ページのアドレスを見つける</td><td data-label="Search Consoleでの表示の例">検出 - インデックス未登録</td></tr>
+              <tr><th>2. クロール</th><td data-label="Googleがしていること">ページを読みに来て、内容を取得する</td><td data-label="Search Consoleでの表示の例">クロール済み - インデックス未登録</td></tr>
+              <tr><th>3. インデックス登録</th><td data-label="Googleがしていること">内容を検索のデータベースに登録する</td><td data-label="Search Consoleでの表示の例">インデックス登録済み</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>「検出 - インデックス未登録」は、1の段階で止まっている状態です。Googleのヘルプでは、クロールするとサイトに負荷がかかると見込まれたため、クロールの予定を組み直した場合によく見られると説明されています。まだ読みに来ていないため、レポートでは前回のクロール日が空欄になります。</p>
+
+        <p>Googleはウェブ上のすべてのページを登録するわけではなく、インデックス未登録のページがあること自体は、必ずしも問題ではありません。大切なのは、検索で見つけてほしいページがこの状態にとどまっていないかを確認することです。</p>
+
+        <h2 id="diff"><span class="n">02</span>「クロール済み - インデックス未登録」との違い</h2>
+
+        <p>名前は似ていますが、止まっている段階と、見直す点が異なります。</p>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--stack">
+            <thead>
+              <tr><th>状態</th><th>止まっている段階</th><th>主に見直すこと</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>検出 - インデックス未登録</th><td data-label="止まっている段階">見つけたが、まだ読みに来ていない</td><td data-label="主に見直すこと">内部リンク、サイトマップ、サーバーの応答、不要なページの多さ</td></tr>
+              <tr><th>クロール済み - インデックス未登録</th><td data-label="止まっている段階">読みに来たが、登録しなかった</td><td data-label="主に見直すこと">ページの内容（ほかのページとの重複、情報の少なさ）、重要度</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>「検出」の段階では、Googleはまだページの内容を読んでいません。そのため、まず内容を書き直すより、Googleが読みに来やすい状態を整えることを優先します。</p>
+
+        <h2 id="cause"><span class="n">03</span>考えられる原因</h2>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--qa">
+            <tbody>
+              <tr><th>サイトが新しい</th><td>公開して間もないサイトは、Googleが読みに来る頻度が低く、後回しになりやすい傾向があります</td></tr>
+              <tr><th>内部リンクが少ない</th><td>サイト内のどこからもリンクされていないページや、一覧の奥にあるページは、Googleが読みに来る順番が後になることがあります</td></tr>
+              <tr><th>サーバーの応答が遅い</th><td>応答が遅い、またはエラーが出ることがあると、Googleは読みに来る量を控えることがあります</td></tr>
+              <tr><th>不要なページが多い</th><td>絞り込み条件ごとのページや、中身の少ない一覧ページなどが多いと、大切なページに順番が回りにくくなることがあります</td></tr>
+              <tr><th>同じ内容のアドレスが複数ある</th><td>「/」と「/index.html」のように、同じページに複数のアドレスがあると、Googleが確認するアドレスが増えます</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="steps"><span class="n">04</span>対処の手順</h2>
+
+        <p>当方では、次の順に確認しています。</p>
+
+        <ol>
+          <li><strong>そのページが検索に必要かを見分ける。</strong>不要なページであれば、無理に登録させる必要はありません。サイトマップから外す、noindexを付けるなどして、登録の対象から外します</li>
+          <li><strong>同じ内容のアドレスを1つにまとめる。</strong>「/index.html」などの別のアドレスがある場合は、正しいアドレスへ301で転送し、canonical（正規のアドレスの指定）をそろえます</li>
+          <li><strong>内部リンクを増やす。</strong>トップページや関連する記事から、そのページへリンクします。一覧の奥にしかないページは、関連記事の欄などからもたどれるようにします</li>
+          <li><strong>サイトマップを確認して送信する。</strong>必要なページがすべて入っているか、不要なページや転送前のアドレスが入っていないかを確認し、Search Consoleから送信します</li>
+          <li><strong>URL検査から登録をリクエストする。</strong>特に大切なページから順にリクエストします。1日にリクエストできる件数には上限があるため、優先順位を決めて数日に分けます</li>
+          <li><strong>サーバーの状態を確認する。</strong>Search Consoleの「クロールの統計情報」で、応答時間やエラーが増えていないかを見ます</li>
+        </ol>
+
+        <p>レポートの数字は数日遅れで更新されます。個別のページの最新の状態は、URL検査で確認します。リニューアルでアドレスが変わる場合の注意点は、<a href="../seo-checklist/">サイトリニューアルのSEO対策チェックリスト</a>にまとめています。</p>
+
+        <h2 id="ours"><span class="n">05</span>当方で行った対応の例</h2>
+
+        <div class="tbl-wrap">
+          <table class="tbl tbl--qa">
+            <tbody>
+              <tr><th>当方のサイト（liberaspace.net）</th><td>2026年12月、インデックス未登録の18ページが、「/index.html」で終わる別のアドレスでした。これらはすでに正しいアドレスへ転送していたため、追加の対応は不要と判断しました。あわせて、使わなくなったページのアドレスを実績一覧へ転送し、サイトマップを送り直したうえで、サービスページの登録をリクエストしました。記事を続けて公開した時期には、1日にリクエストできる件数の上限に達し、翌日に回したこともあります</td></tr>
+              <tr><th>公開して間もない事業者様のサイト</th><td>全体の約4割のページが未登録で、その多くは日々の更新記事や事例など、Googleがまだ一度も読みに来ていないページでした。トップページも当初は未登録でしたが、約1か月後には屋号の検索結果で1番目に表示されるようになりました</td></tr>
+              <tr><th>担当している企業様のサイト</th><td>未登録のページがすべて「検出 - インデックス未登録」で、Googleが読みに来る回数が少なく、サイト全体が後回しになっているとみられる状態でした。検索に必要なページに絞って、登録をリクエストし直しています</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>どの例でも、最初にしたのは「どのページが未登録か」を一覧で確認し、必要なページと不要なページを分けることでした。未登録の件数だけを見て、すべてのページの登録を目指す必要はありません。</p>
+
+        <h2 id="check"><span class="n">06</span>確認のチェックリスト</h2>
+
+        <ul>
+          <li>未登録のページの一覧を開き、検索に必要なページかどうかを分けた</li>
+          <li>「/index.html」など、同じ内容の別のアドレスがないかを確認した</li>
+          <li>必要なページに、トップページや関連する記事からリンクしている</li>
+          <li>サイトマップに必要なページがすべて入り、不要なページが入っていない</li>
+          <li>サイトマップをSearch Consoleから送信した</li>
+          <li>大切なページから順に、URL検査で登録をリクエストした</li>
+          <li>クロールの統計情報で、応答時間やエラーを確認した</li>
+          <li>数日後に、URL検査で個別のページの状態を確認した</li>
+        </ul>
+
+        <h2 id="faq"><span class="n">07</span>よくある質問</h2>
+
+        <div class="faq">
+          <details>
+            <summary>「検出 - インデックス未登録」とは、どのような状態ですか？</summary>
+            <p>Googleがページのアドレスを見つけたものの、まだクロール（ページの読み取り）をしていない状態です。サイトの負荷などを理由に、クロールの予定が組み直された場合によく見られます。</p>
+          </details>
+          <details>
+            <summary>「検出 - インデックス未登録」は、放置しても問題ありませんか？</summary>
+            <p>検索に必要のないページであれば、多くの場合、問題ありません。検索で見つけてほしいページがこの状態にとどまっている場合は、内部リンクやサイトマップを整え、URL検査から登録をリクエストします。</p>
+          </details>
+          <details>
+            <summary>「クロール済み - インデックス未登録」とは何が違いますか？</summary>
+            <p>「検出」はまだ読みに来ていない状態、「クロール済み」は読みに来たものの登録されなかった状態です。「クロール済み」の場合は、ページの内容や、ほかのページとの重複がないかを見直します。</p>
+          </details>
+          <details>
+            <summary>インデックス登録のリクエストは、何回送ればよいですか？</summary>
+            <p>同じページに何度も送る必要はありません。1日にリクエストできる件数には上限があるため、大切なページから順に送り、数日後にURL検査で状態を確認します。</p>
+          </details>
+          <details>
+            <summary>登録されるまで、どのくらいかかりますか？</summary>
+            <p>サイトやページによって異なり、決まった期間はありません。公開して間もないサイトでは時間がかかる傾向があるため、内部リンクとサイトマップを整えたうえで、URL検査で状態を確認しながら待ちます。</p>
+          </details>
+        </div>
+
+        <p>検索に関わる設定の確認や改善は、<a href="../../service/seo/">SEO・AI引用対策</a>のページでご案内しています。基本の確認項目は<a href="../seo-basics/">SEO対策の基本</a>をご覧ください。</p>
+
+      </div>
+
+      <div class="cta">
+        <p class="cta__title">検索に表示されないページのご相談</p>
+        <p class="cta__body">Search Consoleの表示の読み方から、サイトの改善までご相談いただけます。初回のご相談は無料です。</p>
+        <div class="cta__links">
+          <a class="cta__link" href="../../service/seo/">SEO・AI引用対策 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../service/diagnosis/">無料AI診断 <span class="arrow"></span></a>
+          <a class="cta__link" href="../../contact/">Contact <span class="arrow"></span></a>
+          <a class="cta__link" href="../">Journal 一覧 <span class="arrow"></span></a>
+        </div>
+      </div>
+    </article>
+
+    <footer>
+      <span>© 2025 LiberaSpace</span>
+      <div>
+        <a href="../../">LiberaSpace Studio</a>
+      </div>
+      <span>HOKKAIDO / REMOTE</span>
+    </footer>
+
+  </div>
+
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    function onScroll(){ if(window.scrollY > 40) nav.classList.add("scrolled"); else nav.classList.remove("scrolled"); }
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+
+    if("IntersectionObserver" in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+      }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ io.observe(el); });
+    }else{
+      document.querySelectorAll("[data-reveal]").forEach(function(el){ el.classList.add("in"); });
+    }
+  })();
+</script>
+<script>
+  (function(){
+    var nav = document.getElementById("nav");
+    var btn = nav && nav.querySelector(".nav__toggle");
+    if(!btn) return;
+    function setOpen(open){
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+      document.documentElement.style.overflow = open ? "hidden" : "";
+    }
+    btn.addEventListener("click", function(){ setOpen(!nav.classList.contains("open")); });
+    nav.querySelectorAll(".nav__links a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && nav.classList.contains("open")){ setOpen(false); btn.focus(); } });
+    window.addEventListener("resize", function(){ if(window.innerWidth > 680 && nav.classList.contains("open")) setOpen(false); });
+  })();
+</script>
+</body>
+</html>
