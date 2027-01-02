@@ -218,7 +218,7 @@
   .list li::before{ content:""; position:absolute; left:0; top:1.05em; width:.6em; height:1px; background:var(--ink); }
 
   /* ---------- 制作事例 ---------- */
-  .cases{ display:grid; grid-template-columns:repeat(3,1fr); gap:0 clamp(24px,3vw,48px); }
+  .cases{ display:grid; grid-template-columns:repeat(2,1fr); gap:0 clamp(32px,4vw,64px); }
   .case{ padding:clamp(22px,3vh,30px) 0; border-top:1px solid var(--hair); display:flex; flex-direction:column; }
   .case__thumb{ display:block; aspect-ratio:16/9; overflow:hidden; background:var(--panel); }
   .case__thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; transition:transform .6s ease; }
@@ -523,6 +523,20 @@
 
       <p class="sub-head results-sub" data-reveal>制作事例</p>
       <div class="cases" data-reveal>
+        <article class="case">
+          <a class="case__thumb" href="../../works/wela/"><img src="../../assets/works/wela.webp" alt="株式会社WeLaのサイト画面" loading="lazy" decoding="async"></a>
+          <h3 class="case__name">株式会社WeLa</h3>
+          <p class="case__biz">札幌の医療コンテンツ・コミュニティの会社</p>
+          <dl class="case__dl">
+            <dt>課題</dt>
+            <dd>健康の情報を知りたい一般の方と、動画での商品紹介や講演を依頼したい企業・メディアの方、両方が訪れるサイトです。一つのページに両方の案内を並べると、どちらの方にとっても探しにくくなります。</dd>
+            <dt>取り組み</dt>
+            <dd>今の仕組み（Astro）を生かしたままデザインを一新し、一般の方と企業の方の入口を分けました。社内で更新を続けられるよう、更新の手順書も整えました。</dd>
+            <dt>担当範囲</dt>
+            <dd>デザイン（トップページと下層6種）・既存環境への組み込み・お問い合わせフォーム・検索対策</dd>
+          </dl>
+          <a class="more" href="../../works/wela/">詳細を見る <span class="arrow"></span></a>
+        </article>
         <article class="case">
           <a class="case__thumb" href="../../works/hangai/"><img src="../../assets/works/hangai-v2.webp" alt="株式会社 半谷のサイト画面" loading="lazy" decoding="async"></a>
           <h3 class="case__name">株式会社 半谷</h3>
